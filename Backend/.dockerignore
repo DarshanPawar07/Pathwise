@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!src/
+!src/**
+**/bin
+**/obj
+**/private-uploads
+**/wwwroot/uploads
+**/.env*
+**/appsettings.*.local.json

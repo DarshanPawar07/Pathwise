@@ -1,0 +1,305 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:12px 0}
+.group-label{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.tab-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+.tab{padding:5px 10px;border-radius:6px;border:1px solid var(--color-border-tertiary);background:var(--color-background-secondary);font-size:12px;color:var(--color-text-secondary);cursor:pointer;transition:all .15s;white-space:nowrap}
+.tab:hover{border-color:var(--color-border-primary);color:var(--color-text-primary)}
+.tab.active{background:var(--color-background-info);border-color:var(--color-border-info);color:var(--color-text-info);font-weight:500}
+.chart{display:none}
+.chart.active{display:block}
+svg{width:100%;display:block}
+</style>
+<div class="wrap">
+<div class="group-label">Core System Flowcharts (7 of 17)</div>
+<div class="tab-row">
+  <button class="tab active" onclick="show('sys',this)">System Overview</button>
+  <button class="tab" onclick="show('reg',this)">Registration</button>
+  <button class="tab" onclick="show('log',this)">Login</button>
+  <button class="tab" onclick="show('enr',this)">Enrollment</button>
+  <button class="tab" onclick="show('les',this)">Lesson Completion</button>
+  <button class="tab" onclick="show('quz',this)">Quiz Taking</button>
+  <button class="tab" onclick="show('prg',this)">Progress Tracking</button>
+</div>
+
+<!-- 1. SYSTEM OVERVIEW -->
+<div id="sys" class="chart active">
+<svg viewBox="0 0 680 700" role="img"><title>SKILLabUs System Overview</title><desc>High-level flow from user visit to logout</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="c-teal"><ellipse cx="340" cy="36" rx="80" ry="22" stroke-width="0.5"/><text class="th" x="340" y="36" text-anchor="middle" dominant-baseline="central">Start</text></g>
+<line x1="340" y1="58" x2="340" y2="85" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-purple"><rect x="220" y="85" width="240" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="102" text-anchor="middle" dominant-baseline="central">User visits SKILLabUs</text><text class="ts" x="340" y="118" text-anchor="middle">Platform entry point</text></g>
+<line x1="340" y1="129" x2="340" y2="156" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-purple"><rect x="220" y="156" width="240" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="173" text-anchor="middle" dominant-baseline="central">Register / Login</text><text class="ts" x="340" y="189" text-anchor="middle">Auth flow</text></g>
+<line x1="340" y1="200" x2="340" y2="230" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<polygon points="340,230 430,265 340,300 250,265" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="th" x="340" y="265" text-anchor="middle" dominant-baseline="central">Role?</text>
+<line x1="250" y1="265" x2="110" y2="265" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="178" y="258" text-anchor="middle">Student</text>
+<g class="c-blue"><rect x="30" y="243" width="80" height="44" rx="8" stroke-width="0.5"/><text class="th" x="70" y="260" text-anchor="middle" dominant-baseline="central">Student</text><text class="ts" x="70" y="276" text-anchor="middle">Dashboard</text></g>
+<line x1="430" y1="265" x2="570" y2="265" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="498" y="258" text-anchor="middle">Instructor</text>
+<g class="c-coral"><rect x="570" y="243" width="80" height="44" rx="8" stroke-width="0.5"/><text class="th" x="610" y="260" text-anchor="middle" dominant-baseline="central">Instructor</text><text class="ts" x="610" y="276" text-anchor="middle">Dashboard</text></g>
+<line x1="340" y1="300" x2="340" y2="325" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="354" y="315" text-anchor="start">Admin</text>
+<g class="c-amber"><rect x="270" y="325" width="140" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="347" text-anchor="middle" dominant-baseline="central">Admin Dashboard</text></g>
+<path d="M70 287 L70 400 L210 400" fill="none" stroke="var(--s)" stroke-width="1"/>
+<path d="M610 287 L610 400 L470 400" fill="none" stroke="var(--s)" stroke-width="1"/>
+<line x1="340" y1="369" x2="340" y2="400" stroke="var(--s)" stroke-width="1"/>
+<line x1="340" y1="400" x2="340" y2="428" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-purple"><rect x="220" y="428" width="240" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="445" text-anchor="middle" dominant-baseline="central">Access Features</text><text class="ts" x="340" y="461" text-anchor="middle">Courses, Gus AI, Analytics</text></g>
+<line x1="340" y1="472" x2="340" y2="505" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="30" y="505" width="145" height="44" rx="8" stroke-width="0.5"/><text class="th" x="102" y="522" text-anchor="middle" dominant-baseline="central">Learn &amp; Practice</text><text class="ts" x="102" y="538" text-anchor="middle">Courses, quizzes</text></g>
+<g class="c-teal"><rect x="192" y="505" width="145" height="44" rx="8" stroke-width="0.5"/><text class="th" x="264" y="522" text-anchor="middle" dominant-baseline="central">AI Tutor Gus</text><text class="ts" x="264" y="538" text-anchor="middle">Chat, flashcards</text></g>
+<g class="c-coral"><rect x="354" y="505" width="145" height="44" rx="8" stroke-width="0.5"/><text class="th" x="426" y="522" text-anchor="middle" dominant-baseline="central">Analytics</text><text class="ts" x="426" y="538" text-anchor="middle">Progress, gaps</text></g>
+<g class="c-amber"><rect x="516" y="505" width="136" height="44" rx="8" stroke-width="0.5"/><text class="th" x="584" y="522" text-anchor="middle" dominant-baseline="central">Admin</text><text class="ts" x="584" y="538" text-anchor="middle">Users, courses</text></g>
+<path d="M102 549 L102 590 L340 590" fill="none" stroke="var(--s)" stroke-width="1"/>
+<path d="M264 549 L264 590" fill="none" stroke="var(--s)" stroke-width="1"/>
+<path d="M426 549 L426 590" fill="none" stroke="var(--s)" stroke-width="1"/>
+<path d="M584 549 L584 590 L340 590" fill="none" stroke="var(--s)" stroke-width="1"/>
+<line x1="340" y1="590" x2="340" y2="618" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-gray"><rect x="250" y="618" width="180" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="635" text-anchor="middle" dominant-baseline="central">Logout</text><text class="ts" x="340" y="651" text-anchor="middle">Clear JWT, session</text></g>
+<line x1="340" y1="662" x2="340" y2="690" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-teal"><ellipse cx="340" cy="700" rx="70" ry="22" stroke-width="0.5"/><text class="th" x="340" y="700" text-anchor="middle" dominant-baseline="central">End</text></g>
+</svg></div>
+
+<!-- 2. REGISTRATION -->
+<div id="reg" class="chart">
+<svg viewBox="0 0 680 820" role="img"><title>Registration Flowchart</title><desc>User registration with validation and email verification</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="c-teal"><ellipse cx="340" cy="36" rx="70" ry="22" stroke-width="0.5"/><text class="th" x="340" y="36" text-anchor="middle" dominant-baseline="central">Start</text></g>
+<line x1="340" y1="58" x2="340" y2="85" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-purple"><rect x="210" y="85" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="102" text-anchor="middle" dominant-baseline="central">Enter registration info</text><text class="ts" x="340" y="118" text-anchor="middle">Name, email, password, role</text></g>
+<line x1="340" y1="129" x2="340" y2="162" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<polygon points="340,162 440,199 340,236 240,199" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="th" x="340" y="199" text-anchor="middle" dominant-baseline="central">Inputs valid?</text>
+<line x1="440" y1="199" x2="575" y2="199" stroke="#E24B4A" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="505" y="192" text-anchor="middle">No</text>
+<g class="c-red"><rect x="575" y="177" width="90" height="44" rx="8" stroke-width="0.5"/><text class="th" x="620" y="194" text-anchor="middle" dominant-baseline="central">Show field</text><text class="ts" x="620" y="210" text-anchor="middle">errors</text></g>
+<path d="M620 221 L620 245 L460 245 L460 85 L470 85" fill="none" stroke="#E24B4A" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<line x1="340" y1="236" x2="340" y2="268" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="255" text-anchor="start">Yes</text>
+<polygon points="340,268 440,305 340,342 240,305" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="th" x="340" y="305" text-anchor="middle" dominant-baseline="central">Email exists?</text>
+<line x1="440" y1="305" x2="575" y2="305" stroke="#E24B4A" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="505" y="298" text-anchor="middle">Yes</text>
+<g class="c-red"><rect x="575" y="283" width="90" height="44" rx="8" stroke-width="0.5"/><text class="th" x="620" y="300" text-anchor="middle" dominant-baseline="central">Email already</text><text class="ts" x="620" y="316" text-anchor="middle">registered</text></g>
+<path d="M620 327 L620 360 L200 360 L200 85 L210 85" fill="none" stroke="#E24B4A" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<line x1="340" y1="342" x2="340" y2="385" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="366" text-anchor="start">No</text>
+<g class="c-blue"><rect x="210" y="385" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="402" text-anchor="middle" dominant-baseline="central">Hash password</text><text class="ts" x="340" y="418" text-anchor="middle">bcrypt / argon2</text></g>
+<line x1="340" y1="429" x2="340" y2="462" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="462" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="479" text-anchor="middle" dominant-baseline="central">Save user to DB</text><text class="ts" x="340" y="495" text-anchor="middle">users table, role assigned</text></g>
+<line x1="340" y1="506" x2="340" y2="539" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="539" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="556" text-anchor="middle" dominant-baseline="central">Send verification email</text><text class="ts" x="340" y="572" text-anchor="middle">Token link, 24hr expiry</text></g>
+<line x1="340" y1="583" x2="340" y2="616" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<polygon points="340,616 440,653 340,690 240,653" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="340" y="653" text-anchor="middle" dominant-baseline="central">Email verified?</text>
+<line x1="440" y1="653" x2="575" y2="653" stroke="#E24B4A" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="505" y="646" text-anchor="middle">No</text>
+<g class="c-amber"><rect x="575" y="631" width="90" height="44" rx="8" stroke-width="0.5"/><text class="th" x="620" y="648" text-anchor="middle" dominant-baseline="central">Resend or</text><text class="ts" x="620" y="664" text-anchor="middle">expire token</text></g>
+<line x1="340" y1="690" x2="340" y2="723" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="709" text-anchor="start">Yes</text>
+<g class="c-teal"><rect x="210" y="723" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="740" text-anchor="middle" dominant-baseline="central">Account activated</text><text class="ts" x="340" y="756" text-anchor="middle">Redirect to login</text></g>
+<line x1="340" y1="767" x2="340" y2="797" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-teal"><ellipse cx="340" cy="808" rx="70" ry="22" stroke-width="0.5"/><text class="th" x="340" y="808" text-anchor="middle" dominant-baseline="central">End</text></g>
+</svg></div>
+
+<!-- 3. LOGIN -->
+<div id="log" class="chart">
+<svg viewBox="0 0 680 820" role="img"><title>Login Flowchart</title><desc>Login and JWT authentication with lock and token expiry handling</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="c-teal"><ellipse cx="340" cy="36" rx="70" ry="22" stroke-width="0.5"/><text class="th" x="340" y="36" text-anchor="middle" dominant-baseline="central">Start</text></g>
+<line x1="340" y1="58" x2="340" y2="85" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-purple"><rect x="210" y="85" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="102" text-anchor="middle" dominant-baseline="central">Enter email &amp; password</text><text class="ts" x="340" y="118" text-anchor="middle">Input / Output</text></g>
+<line x1="340" y1="129" x2="340" y2="162" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<polygon points="340,162 440,199 340,236 240,199" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="th" x="340" y="199" text-anchor="middle" dominant-baseline="central">Account locked?</text>
+<line x1="440" y1="199" x2="575" y2="199" stroke="#E24B4A" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="505" y="192" text-anchor="middle">Yes</text>
+<g class="c-red"><rect x="575" y="177" width="90" height="44" rx="8" stroke-width="0.5"/><text class="th" x="620" y="194" text-anchor="middle" dominant-baseline="central">Show lock</text><text class="ts" x="620" y="210" text-anchor="middle">error, email</text></g>
+<line x1="340" y1="236" x2="340" y2="268" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="255" text-anchor="start">No</text>
+<polygon points="340,268 440,305 340,342 240,305" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="th" x="340" y="305" text-anchor="middle" dominant-baseline="central">Credentials valid?</text>
+<line x1="440" y1="305" x2="575" y2="305" stroke="#E24B4A" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="505" y="298" text-anchor="middle">No</text>
+<g class="c-red"><rect x="575" y="283" width="90" height="44" rx="8" stroke-width="0.5"/><text class="th" x="620" y="300" text-anchor="middle" dominant-baseline="central">Increment fail</text><text class="ts" x="620" y="316" text-anchor="middle">counter</text></g>
+<polygon points="620,327 660,350 620,373 580,350" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text class="ts" x="620" y="350" text-anchor="middle" dominant-baseline="central">&gt;5 fails?</text>
+<line x1="580" y1="350" x2="515" y2="350" stroke="#E24B4A" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="548" y="343" text-anchor="middle">Yes</text>
+<g class="c-red"><rect x="430" y="328" width="85" height="44" rx="8" stroke-width="0.5"/><text class="th" x="472" y="345" text-anchor="middle" dominant-baseline="central">Lock account</text><text class="ts" x="472" y="361" text-anchor="middle">15 min timeout</text></g>
+<path d="M472 372 L472 400 L150 400 L150 85 L210 85" fill="none" stroke="#E24B4A" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<line x1="340" y1="342" x2="340" y2="418" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="383" text-anchor="start">Yes</text>
+<g class="c-blue"><rect x="210" y="418" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="435" text-anchor="middle" dominant-baseline="central">Generate JWT token</text><text class="ts" x="340" y="451" text-anchor="middle">Access + refresh tokens</text></g>
+<line x1="340" y1="462" x2="340" y2="495" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="495" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="512" text-anchor="middle" dominant-baseline="central">Load user role &amp; profile</text><text class="ts" x="340" y="528" text-anchor="middle">Student / Instructor / Admin</text></g>
+<line x1="340" y1="539" x2="340" y2="572" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<polygon points="340,572 440,609 340,646 240,609" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="th" x="340" y="609" text-anchor="middle" dominant-baseline="central">Token expired later?</text>
+<line x1="440" y1="609" x2="575" y2="609" stroke="#E24B4A" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="505" y="602" text-anchor="middle">Yes</text>
+<g class="c-amber"><rect x="575" y="587" width="90" height="44" rx="8" stroke-width="0.5"/><text class="th" x="620" y="604" text-anchor="middle" dominant-baseline="central">Refresh token</text><text class="ts" x="620" y="620" text-anchor="middle">or re-login</text></g>
+<line x1="340" y1="646" x2="340" y2="685" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="668" text-anchor="start">No</text>
+<g class="c-teal"><rect x="210" y="685" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="702" text-anchor="middle" dominant-baseline="central">Redirect to dashboard</text><text class="ts" x="340" y="718" text-anchor="middle">Role-based routing</text></g>
+<line x1="340" y1="729" x2="340" y2="797" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-teal"><ellipse cx="340" cy="808" rx="70" ry="22" stroke-width="0.5"/><text class="th" x="340" y="808" text-anchor="middle" dominant-baseline="central">End</text></g>
+</svg></div>
+
+<!-- 4. ENROLLMENT -->
+<div id="enr" class="chart">
+<svg viewBox="0 0 680 660" role="img"><title>Course Enrollment Flowchart</title><desc>Student course enrollment with duplicate and auth checks</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="c-teal"><ellipse cx="340" cy="36" rx="70" ry="22" stroke-width="0.5"/><text class="th" x="340" y="36" text-anchor="middle" dominant-baseline="central">Start</text></g>
+<line x1="340" y1="58" x2="340" y2="85" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-purple"><rect x="210" y="85" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="102" text-anchor="middle" dominant-baseline="central">Student selects course</text><text class="ts" x="340" y="118" text-anchor="middle">From course catalog</text></g>
+<line x1="340" y1="129" x2="340" y2="162" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<polygon points="340,162 440,199 340,236 240,199" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="th" x="340" y="199" text-anchor="middle" dominant-baseline="central">Logged in?</text>
+<line x1="440" y1="199" x2="575" y2="199" stroke="#E24B4A" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="505" y="192" text-anchor="middle">No</text>
+<g class="c-amber"><rect x="575" y="177" width="90" height="44" rx="8" stroke-width="0.5"/><text class="th" x="620" y="194" text-anchor="middle" dominant-baseline="central">Redirect to</text><text class="ts" x="620" y="210" text-anchor="middle">login</text></g>
+<line x1="340" y1="236" x2="340" y2="268" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="255" text-anchor="start">Yes</text>
+<polygon points="340,268 440,305 340,342 240,305" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="th" x="340" y="305" text-anchor="middle" dominant-baseline="central">Already enrolled?</text>
+<line x1="440" y1="305" x2="575" y2="305" stroke="#E24B4A" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="505" y="298" text-anchor="middle">Yes</text>
+<g class="c-amber"><rect x="575" y="283" width="90" height="44" rx="8" stroke-width="0.5"/><text class="th" x="620" y="300" text-anchor="middle" dominant-baseline="central">Already</text><text class="ts" x="620" y="316" text-anchor="middle">enrolled msg</text></g>
+<line x1="340" y1="342" x2="340" y2="380" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="364" text-anchor="start">No</text>
+<g class="c-blue"><rect x="210" y="380" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="397" text-anchor="middle" dominant-baseline="central">Create enrollment record</text><text class="ts" x="340" y="413" text-anchor="middle">enrollments table, status=active</text></g>
+<line x1="340" y1="424" x2="340" y2="457" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="457" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="474" text-anchor="middle" dominant-baseline="central">Initialize progress tracking</text><text class="ts" x="340" y="490" text-anchor="middle">0% complete, 0 lessons done</text></g>
+<line x1="340" y1="501" x2="340" y2="534" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-teal"><rect x="210" y="534" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="551" text-anchor="middle" dominant-baseline="central">Update student dashboard</text><text class="ts" x="340" y="567" text-anchor="middle">Course in My Courses</text></g>
+<line x1="340" y1="578" x2="340" y2="616" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-teal"><ellipse cx="340" cy="638" rx="80" ry="22" stroke-width="0.5"/><text class="th" x="340" y="638" text-anchor="middle" dominant-baseline="central">Enrolled successfully</text></g>
+</svg></div>
+
+<!-- 5. LESSON COMPLETION -->
+<div id="les" class="chart">
+<svg viewBox="0 0 680 720" role="img"><title>Lesson Completion Flowchart</title><desc>Flow for viewing and completing lessons within a course</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="c-teal"><ellipse cx="340" cy="36" rx="70" ry="22" stroke-width="0.5"/><text class="th" x="340" y="36" text-anchor="middle" dominant-baseline="central">Start</text></g>
+<line x1="340" y1="58" x2="340" y2="85" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-purple"><rect x="210" y="85" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="102" text-anchor="middle" dominant-baseline="central">Open lesson</text><text class="ts" x="340" y="118" text-anchor="middle">Video, text, or slides</text></g>
+<line x1="340" y1="129" x2="340" y2="162" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="162" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="179" text-anchor="middle" dominant-baseline="central">Student views content</text><text class="ts" x="340" y="195" text-anchor="middle">Track time on page</text></g>
+<line x1="340" y1="206" x2="340" y2="238" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<polygon points="340,238 440,275 340,312 240,275" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="th" x="340" y="275" text-anchor="middle" dominant-baseline="central">Min. time met?</text>
+<line x1="440" y1="275" x2="575" y2="275" stroke="#E24B4A" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="505" y="268" text-anchor="middle">No</text>
+<g class="c-amber"><rect x="575" y="253" width="90" height="44" rx="8" stroke-width="0.5"/><text class="th" x="620" y="270" text-anchor="middle" dominant-baseline="central">Continue</text><text class="ts" x="620" y="286" text-anchor="middle">viewing</text></g>
+<path d="M620 297 L620 315 L340 315" fill="none" stroke="#E24B4A" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<line x1="340" y1="312" x2="340" y2="352" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="335" text-anchor="start">Yes</text>
+<g class="c-blue"><rect x="210" y="352" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="369" text-anchor="middle" dominant-baseline="central">Mark lesson complete</text><text class="ts" x="340" y="385" text-anchor="middle">POST /lessons/:id/complete</text></g>
+<line x1="340" y1="396" x2="340" y2="429" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="429" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="446" text-anchor="middle" dominant-baseline="central">Update progress %</text><text class="ts" x="340" y="462" text-anchor="middle">completed / total × 100</text></g>
+<line x1="340" y1="473" x2="340" y2="506" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<polygon points="340,506 440,543 340,580 240,543" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="th" x="340" y="543" text-anchor="middle" dominant-baseline="central">More lessons?</text>
+<line x1="440" y1="543" x2="575" y2="543" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="505" y="536" text-anchor="middle">Yes</text>
+<g class="c-purple"><rect x="575" y="521" width="90" height="44" rx="8" stroke-width="0.5"/><text class="th" x="620" y="538" text-anchor="middle" dominant-baseline="central">Load next</text><text class="ts" x="620" y="554" text-anchor="middle">lesson</text></g>
+<path d="M620 565 L620 590 L340 590 L340 580" fill="none" stroke="var(--s)" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<line x1="340" y1="580" x2="340" y2="630" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="608" text-anchor="start">No</text>
+<g class="c-teal"><rect x="210" y="630" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="647" text-anchor="middle" dominant-baseline="central">Proceed to course quiz</text><text class="ts" x="340" y="663" text-anchor="middle">Unlock final assessment</text></g>
+<line x1="340" y1="674" x2="340" y2="698" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-teal"><ellipse cx="340" cy="710" rx="70" ry="22" stroke-width="0.5"/><text class="th" x="340" y="710" text-anchor="middle" dominant-baseline="central">End</text></g>
+</svg></div>
+
+<!-- 6. QUIZ TAKING -->
+<div id="quz" class="chart">
+<svg viewBox="0 0 680 900" role="img"><title>Quiz Taking Flowchart</title><desc>Flow for taking a quiz with timer, retake, and score handling</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="c-teal"><ellipse cx="340" cy="36" rx="70" ry="22" stroke-width="0.5"/><text class="th" x="340" y="36" text-anchor="middle" dominant-baseline="central">Start quiz</text></g>
+<line x1="340" y1="58" x2="340" y2="85" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="85" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="102" text-anchor="middle" dominant-baseline="central">Load questions</text><text class="ts" x="340" y="118" text-anchor="middle">Shuffle order, start timer</text></g>
+<line x1="340" y1="129" x2="340" y2="162" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<!-- Timer expired side note -->
+<g class="c-red"><rect x="545" y="140" width="120" height="44" rx="8" stroke-width="0.5"/><text class="th" x="605" y="157" text-anchor="middle" dominant-baseline="central">Timer expired</text><text class="ts" x="605" y="173" text-anchor="middle">Auto-submit now</text></g>
+<g class="c-purple"><rect x="210" y="162" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="179" text-anchor="middle" dominant-baseline="central">Display question</text><text class="ts" x="340" y="195" text-anchor="middle">MCQ / True-False / Short</text></g>
+<line x1="340" y1="206" x2="340" y2="240" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-purple"><rect x="210" y="240" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="257" text-anchor="middle" dominant-baseline="central">Student answers</text><text class="ts" x="340" y="273" text-anchor="middle">Select or type response</text></g>
+<line x1="340" y1="284" x2="340" y2="316" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<polygon points="340,316 440,353 340,390 240,353" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="th" x="340" y="353" text-anchor="middle" dominant-baseline="central">More questions?</text>
+<line x1="440" y1="353" x2="575" y2="353" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="505" y="346" text-anchor="middle">Yes</text>
+<g class="c-purple"><rect x="575" y="331" width="90" height="44" rx="8" stroke-width="0.5"/><text class="th" x="620" y="348" text-anchor="middle" dominant-baseline="central">Next</text><text class="ts" x="620" y="364" text-anchor="middle">question</text></g>
+<path d="M620 375 L620 218 L470 218" fill="none" stroke="var(--s)" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<!-- Timer expired arrow into submit -->
+<path d="M545 162 L490 162 L490 432 L470 432" fill="none" stroke="#E24B4A" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<line x1="340" y1="390" x2="340" y2="418" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="407" text-anchor="start">No</text>
+<g class="c-blue"><rect x="210" y="418" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="435" text-anchor="middle" dominant-baseline="central">Submit quiz</text><text class="ts" x="340" y="451" text-anchor="middle">POST /quizzes/:id/submit</text></g>
+<line x1="340" y1="462" x2="340" y2="495" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="495" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="512" text-anchor="middle" dominant-baseline="central">Calculate score</text><text class="ts" x="340" y="528" text-anchor="middle">correct / total × 100</text></g>
+<line x1="340" y1="539" x2="340" y2="572" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="572" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="589" text-anchor="middle" dominant-baseline="central">Store result in DB</text><text class="ts" x="340" y="605" text-anchor="middle">quiz_results table</text></g>
+<line x1="340" y1="616" x2="340" y2="648" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<polygon points="340,648 440,685 340,722 240,685" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="th" x="340" y="685" text-anchor="middle" dominant-baseline="central">Score ≥ pass mark?</text>
+<line x1="240" y1="685" x2="90" y2="685" stroke="#E24B4A" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="163" y="678" text-anchor="middle">No</text>
+<g class="c-red"><rect x="20" y="663" width="70" height="44" rx="8" stroke-width="0.5"/><text class="th" x="55" y="680" text-anchor="middle" dominant-baseline="central">Recommend</text><text class="ts" x="55" y="696" text-anchor="middle">review</text></g>
+<polygon points="55,707 90,728 55,749 20,728" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text class="ts" x="55" y="728" text-anchor="middle" dominant-baseline="central">Retake?</text>
+<line x1="90" y1="728" x2="150" y2="728" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="120" y="721" text-anchor="middle">Yes</text>
+<path d="M150 728 L150 85 L210 85" fill="none" stroke="var(--s)" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<line x1="55" y1="749" x2="55" y2="790" stroke="#E24B4A" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="67" y="773" text-anchor="start">No</text>
+<g class="c-gray"><rect x="20" y="790" width="70" height="44" rx="8" stroke-width="0.5"/><text class="th" x="55" y="812" text-anchor="middle" dominant-baseline="central">End</text></g>
+<line x1="340" y1="722" x2="340" y2="758" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="743" text-anchor="start">Yes</text>
+<g class="c-teal"><rect x="210" y="758" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="775" text-anchor="middle" dominant-baseline="central">Quiz passed</text><text class="ts" x="340" y="791" text-anchor="middle">Unlock next module</text></g>
+<line x1="340" y1="802" x2="340" y2="856" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-teal"><ellipse cx="340" cy="878" rx="70" ry="22" stroke-width="0.5"/><text class="th" x="340" y="878" text-anchor="middle" dominant-baseline="central">End</text></g>
+</svg></div>
+
+<!-- 7. PROGRESS TRACKING -->
+<div id="prg" class="chart">
+<svg viewBox="0 0 680 700" role="img"><title>Progress Tracking Flowchart</title><desc>Flow for recording and displaying student learning progress</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="c-teal"><ellipse cx="340" cy="36" rx="70" ry="22" stroke-width="0.5"/><text class="th" x="340" y="36" text-anchor="middle" dominant-baseline="central">Start</text></g>
+<line x1="340" y1="58" x2="340" y2="85" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-purple"><rect x="210" y="85" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="102" text-anchor="middle" dominant-baseline="central">Student completes activity</text><text class="ts" x="340" y="118" text-anchor="middle">Lesson / quiz / flashcard</text></g>
+<line x1="340" y1="129" x2="340" y2="162" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="162" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="179" text-anchor="middle" dominant-baseline="central">Trigger progress event</text><text class="ts" x="340" y="195" text-anchor="middle">POST /progress/update</text></g>
+<line x1="340" y1="206" x2="340" y2="240" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="240" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="257" text-anchor="middle" dominant-baseline="central">Fetch enrollment record</text><text class="ts" x="340" y="273" text-anchor="middle">DB read: enrollments</text></g>
+<line x1="340" y1="284" x2="340" y2="317" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="317" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="334" text-anchor="middle" dominant-baseline="central">Recalculate progress %</text><text class="ts" x="340" y="350" text-anchor="middle">completed_lessons / total</text></g>
+<line x1="340" y1="361" x2="340" y2="394" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-blue"><rect x="210" y="394" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="411" text-anchor="middle" dominant-baseline="central">Write to DB</text><text class="ts" x="340" y="427" text-anchor="middle">progress %, last_accessed</text></g>
+<line x1="340" y1="438" x2="340" y2="470" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<polygon points="340,470 440,507 340,544 240,507" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="340" y="507" text-anchor="middle" dominant-baseline="central">Progress = 100%?</text>
+<line x1="440" y1="507" x2="575" y2="507" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="505" y="500" text-anchor="middle">Yes</text>
+<g class="c-teal"><rect x="575" y="485" width="90" height="44" rx="8" stroke-width="0.5"/><text class="th" x="620" y="502" text-anchor="middle" dominant-baseline="central">Trigger cert</text><text class="ts" x="620" y="518" text-anchor="middle">generation</text></g>
+<line x1="340" y1="544" x2="340" y2="578" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<text class="ts" x="352" y="564" text-anchor="start">No</text>
+<g class="c-teal"><rect x="210" y="578" width="260" height="44" rx="8" stroke-width="0.5"/><text class="th" x="340" y="595" text-anchor="middle" dominant-baseline="central">Refresh dashboard UI</text><text class="ts" x="340" y="611" text-anchor="middle">Progress bar, streak, XP</text></g>
+<line x1="340" y1="622" x2="340" y2="655" stroke="var(--s)" stroke-width="1" marker-end="url(#a)"/>
+<g class="c-teal"><ellipse cx="340" cy="678" rx="70" ry="22" stroke-width="0.5"/><text class="th" x="340" y="678" text-anchor="middle" dominant-baseline="central">End</text></g>
+</svg></div>
+
+</div>
+<script>
+function show(id,btn){
+  document.querySelectorAll('.chart').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>

@@ -1,0 +1,257 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background:  0 0% 100%;
+    --foreground:  222 47% 11%;
+    --card:        0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --primary:     238 84% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary:   220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted:       220 14% 96%;
+    --muted-foreground: 220 8% 46%;
+    --accent:      188 96% 43%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 347 77% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --border:      220 13% 90%;
+    --input:       220 13% 90%;
+    --ring:        238 84% 50%;
+    --radius:      0.75rem;
+    --sidebar:     0 0% 98%;
+    --sidebar-foreground:        222 47% 11%;
+    --sidebar-primary:           238 84% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent:            220 14% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border:            220 13% 90%;
+    --sidebar-ring:              238 84% 50%;
+  }
+
+  /* Dark palette: bg #0f0e1a, card #1a1828, primary #6b52f0, text #f0eeff, muted #9990bb, border #2e2a45 */
+  .dark {
+    --background:  244 27% 8%;
+    --foreground:  248 100% 97%;
+    --card:        245 22% 12%;
+    --card-foreground: 248 100% 97%;
+    --primary:     252 83% 63%;
+    --primary-foreground: 0 0% 100%;
+    --secondary:   246 18% 18%;
+    --secondary-foreground: 248 100% 97%;
+    --muted:       246 18% 18%;
+    --muted-foreground: 252 18% 65%;
+    --accent:      188 96% 43%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 347 77% 47%;
+    --destructive-foreground: 248 100% 97%;
+    --border:      248 22% 22%;
+    --input:       248 22% 22%;
+    --ring:        252 83% 63%;
+    --sidebar:     245 22% 12%;
+    --sidebar-foreground:        248 100% 97%;
+    --sidebar-primary:           252 83% 63%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent:            246 18% 18%;
+    --sidebar-accent-foreground: 248 100% 97%;
+    --sidebar-border:            248 22% 22%;
+    --sidebar-ring:              252 83% 63%;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1 { @apply text-2xl font-semibold leading-tight; }
+  h2 { @apply text-xl font-semibold leading-tight; }
+  h3 { @apply text-lg font-medium leading-snug; }
+  h4 { @apply text-base font-medium; }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-track { @apply bg-transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+}
+
+/* ── Dark mode overrides for inline-styled dashboard pages ── */
+.dark {
+  color-scheme: dark;
+}
+.dark body {
+  background: hsl(244 27% 8%);
+  color: hsl(248 100% 97%);
+}
+
+/* Card surfaces */
+.dark [style*="background: #ffffff"],
+.dark [style*='background: "#ffffff"'],
+.dark [style*="background:#ffffff"] {
+  background: hsl(245 22% 12%) !important;
+  border-color: rgba(107, 82, 240, 0.15) !important;
+}
+
+/* Page background */
+.dark [style*="background: #f8f7ff"],
+.dark [style*="background:#f8f7ff"] {
+  background: hsl(244 27% 8%) !important;
+}
+
+/* Text colors */
+.dark [style*="color: #0a0a1a"] { color: hsl(248 100% 97%) !important; }
+.dark [style*="color: #6b7280"] { color: hsl(252 18% 65%) !important; }
+.dark [style*="color: #9ca3af"] { color: hsl(252 18% 55%) !important; }
+
+/* Inner card backgrounds */
+.dark [style*="background: #fafafe"] { background: hsl(246 18% 15%) !important; }
+.dark [style*="background: #f8f7ff"] { background: hsl(246 18% 13%) !important; }
+
+/* Borders */
+.dark [style*="border: 1px solid rgba(79,53,232,0.08)"] {
+  border-color: rgba(107, 82, 240, 0.20) !important;
+}
+.dark [style*="borderColor: rgba(79,53,232,0.08)"] {
+  border-color: rgba(107, 82, 240, 0.20) !important;
+}
+
+/* Dashboard shell and shared page layouts */
+.dashboard-shell {
+  --dashboard-sidebar-width: 244px;
+  --dashboard-header-height: 64px;
+  --dashboard-gutter: clamp(12px, 2.5vw, 32px);
+  min-height: 100dvh;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.dashboard-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: hsl(var(--card));
+  border-right: 1px solid hsl(var(--border));
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.dashboard-sidebar-desktop { width: var(--dashboard-sidebar-width); z-index: 45; }
+.dashboard-body { min-width: 0; margin-inline-start: var(--dashboard-sidebar-width); }
+.dashboard-topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--dashboard-header-height);
+  padding-inline: var(--dashboard-gutter);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: hsl(var(--card));
+  border-bottom: 1px solid hsl(var(--border));
+}
+.dashboard-search { min-width: 0; }
+.dashboard-search:focus-within { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.dashboard-topbar-spacer { flex: 1 0 0; }
+.dashboard-menu-toggle, .dashboard-menu-close {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 12px;
+  background: hsl(var(--muted));
+}
+.dashboard-menu-toggle { display: none; }
+.dashboard-menu-close { position: absolute; top: 24px; right: 12px; }
+.dashboard-menu-overlay { position: fixed; inset: 0; z-index: 80; background: rgb(0 0 0 / .55); }
+.dashboard-sidebar-mobile { width: min(280px, 88vw); z-index: 81; box-shadow: 8px 0 32px rgb(0 0 0 / .2); }
+.dashboard-sidebar a[aria-current='page'] { color: hsl(var(--primary)) !important; }
+.dashboard-content { min-width: 0; max-width: 1560px; margin-inline: auto; padding: var(--dashboard-gutter); }
+.dashboard-content h1 { line-height: 1.2; overflow-wrap: anywhere; }
+.dashboard-content :is(input, select, textarea, video) { max-width: 100%; }
+.dashboard-content :is(a, button, input, select, textarea):focus-visible,
+.dashboard-sidebar :is(a, button):focus-visible,
+.dashboard-topbar :is(a, button):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.ui-page-header { flex-wrap: wrap; gap: 12px 20px; }
+.ui-page-header > * { min-width: 0; }
+.ui-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ui-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ui-grid-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ui-grid-sidebar { grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); }
+.ui-grid-settings { grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); }
+:is(.ui-grid-two, .ui-grid-three, .ui-grid-four, .ui-grid-sidebar, .ui-grid-settings) > * { min-width: 0; }
+.ui-filter-bar { flex-wrap: wrap; }
+.ui-filter-bar > div { min-width: min(100%, 200px); }
+.ui-filter-bar input { min-width: 0; }
+.ui-modal-overlay { padding: 12px !important; }
+.ui-modal-overlay > div { max-height: calc(100dvh - 24px) !important; overflow-y: auto; }
+.ui-lesson-editor { max-width: 100%; overflow-y: auto; }
+.ui-lesson-row { grid-template-columns: 32px 32px minmax(0, 1fr) 108px 64px 92px; }
+.ui-course-metrics { grid-template-columns: minmax(0, 2fr) 64px 70px minmax(84px, 1fr) 54px; }
+.ui-student-metrics { grid-template-columns: minmax(0, 1fr) 88px minmax(80px, 100px) 65px; }
+.ui-metric-label { display: none; }
+.ui-chat { height: calc(100dvh - var(--dashboard-header-height) - 2 * var(--dashboard-gutter)); min-height: 420px; }
+.ui-chat-layout { display: flex; gap: 20px; flex: 1; min-height: 0; }
+.ui-chat-panel { min-width: 0; }
+.ui-chat-tools { width: 260px; }
+
+@media (max-width: 1279px) {
+  .ui-grid-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ui-grid-sidebar { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 1023px) {
+  .dashboard-sidebar-desktop { display: none; }
+  .dashboard-body { margin-inline-start: 0; }
+  .dashboard-menu-toggle { display: grid; }
+}
+
+@media (max-width: 767px) {
+  .ui-grid-settings, .ui-grid-two { grid-template-columns: minmax(0, 1fr); }
+  .ui-grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ui-chat { height: auto; }
+  .ui-chat-layout { flex-direction: column; }
+  .ui-chat-panel { flex: none !important; height: clamp(340px, 70dvh, 620px); }
+  .ui-chat-tools { width: auto; }
+  .ui-lesson-heading, .ui-metrics-heading { display: none !important; }
+  .ui-lesson-row { grid-template-columns: 24px 24px minmax(0, 1fr) auto; padding: 12px !important; }
+  .ui-lesson-row > :nth-child(3) { grid-column: 3 / -1; }
+  .ui-lesson-row > :nth-child(4) { grid-column: 3; }
+  .ui-lesson-row > :last-child { grid-column: 3 / -1; justify-content: flex-start !important; }
+  :is(.ui-course-metrics, .ui-student-metrics) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px !important; }
+  :is(.ui-course-metrics, .ui-student-metrics) > :first-child { grid-column: 1 / -1; }
+  .ui-metric-label { display: block; font-size: .75rem; color: hsl(var(--muted-foreground)); font-weight: 500; }
+}
+
+@media (max-width: 479px) {
+  .dashboard-topbar { gap: 8px; }
+  .dashboard-search { padding-inline: 8px !important; }
+  .dashboard-topbar-spacer { display: none; }
+  .dashboard-content h1 { font-size: clamp(1.375rem, 6vw, 1.75rem) !important; }
+  .ui-filter-bar > * { flex: 1 1 100% !important; }
+  .ui-filter-bar > div > button { flex: 1; padding-inline: 6px !important; }
+  .ui-user-row { flex-wrap: wrap; gap: 8px !important; padding: 12px !important; }
+  .ui-user-row > :nth-child(2) { flex: 1 1 calc(100% - 50px) !important; }
+  .ui-user-row > button { margin-inline-start: auto; min-height: 36px; }
+  .ui-modal-overlay > div { padding: 20px !important; }
+}
+
+@media (max-width: 600px) {
+  .ui-course-row { flex-wrap: wrap; gap: 8px !important; padding: 12px !important; }
+  .ui-course-row > :nth-child(2) { flex: 1 1 calc(100% - 80px) !important; overflow-wrap: anywhere; }
+  .ui-course-row > :last-child { margin-inline-start: auto; }
+}

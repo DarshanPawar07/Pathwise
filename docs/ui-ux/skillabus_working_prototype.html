@@ -1,0 +1,1557 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+:root{--accent:#534AB7;--accent-light:#EEEDFE;--accent-mid:#AFA9EC;--accent-dark:#3C3489}
+.shell{display:flex;height:680px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.sidebar{width:220px;min-width:220px;background:var(--color-background-secondary);border-right:0.5px solid var(--color-border-tertiary);overflow-y:auto;flex-shrink:0}
+.sidebar-head{padding:14px 16px 10px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.sidebar-head h1{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.sidebar-head p{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.nav-section{padding:8px 0}
+.nav-label{font-size:10px;font-weight:500;color:var(--color-text-tertiary);padding:6px 16px 2px;text-transform:uppercase;letter-spacing:.05em}
+.nav-item{display:block;width:100%;text-align:left;background:none;border:none;padding:6px 16px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border-left:2px solid transparent;transition:all .15s}
+.nav-item:hover{background:var(--color-background-primary);color:var(--color-text-primary)}
+.nav-item.active{background:var(--color-background-primary);color:var(--accent);border-left-color:var(--accent);font-weight:500}
+.main{flex:1;overflow-y:auto;padding:0}
+.panel{display:none;padding:24px 28px}
+.panel.active{display:block}
+.panel-title{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.panel-sub{font-size:12px;color:var(--color-text-secondary);margin-bottom:18px;line-height:1.5}
+.tag{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:4px;background:var(--accent-light);color:var(--accent-dark);margin-right:4px;margin-bottom:4px}
+svg.diag{width:100%;height:auto;display:block}
+.diag-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px;margin-bottom:16px;overflow-x:auto}
+.diag-label{font-size:11px;color:var(--color-text-tertiary);margin-bottom:8px;font-weight:500}
+.note-box{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:4px;padding:10px 14px;font-size:12px;color:var(--accent-dark);margin-top:12px;line-height:1.6}
+table.erd{width:100%;border-collapse:collapse;font-size:12px}
+table.erd th{background:var(--color-background-secondary);font-weight:500;padding:6px 10px;text-align:left;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+table.erd td{padding:5px 10px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);vertical-align:top}
+table.erd tr:last-child td{border-bottom:none}
+.erd-pk{color:var(--accent);font-weight:500}
+.erd-fk{color:#B05535}
+.section-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.mini-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px}
+.mini-card h4{font-size:12px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary)}
+.mini-card p{font-size:11px;color:var(--color-text-secondary);line-height:1.5}
+.attr{font-family:var(--font-mono);font-size:10px}
+.method{font-family:var(--font-mono);font-size:10px;color:var(--accent)}
+</style>
+
+<h2 class="sr-only">SKILLabUs UML Design Package — complete set of 12 UML diagrams for an AI-powered Learning Management System</h2>
+
+<div class="shell">
+<div class="sidebar">
+  <div class="sidebar-head">
+    <h1>SKILLabUs UML</h1>
+    <p>Complete Design Package</p>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Architecture</div>
+    <button class="nav-item active" onclick="show('ctx')">1. System Context</button>
+    <button class="nav-item" onclick="show('usecase')">2. Use Case</button>
+    <button class="nav-item" onclick="show('ucdesc')">2b. UC Descriptions</button>
+    <button class="nav-item" onclick="show('pkg')">6. Package</button>
+    <button class="nav-item" onclick="show('comp')">10. Component</button>
+    <button class="nav-item" onclick="show('deploy')">11. Deployment</button>
+    <button class="nav-item" onclick="show('ai')">12. AI Architecture</button>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Domain</div>
+    <button class="nav-item" onclick="show('domain')">3. Domain Model</button>
+    <button class="nav-item" onclick="show('class')">4. Class Diagram</button>
+    <button class="nav-item" onclick="show('erd')">5. ERD</button>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Behaviour</div>
+    <button class="nav-item" onclick="show('seq')">7. Sequence</button>
+    <button class="nav-item" onclick="show('act')">8. Activity (4 flows)</button>
+    <button class="nav-item" onclick="show('state')">9. State Machine</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- 1. SYSTEM CONTEXT -->
+<div class="panel active" id="p-ctx">
+<div class="panel-title">System Context Diagram</div>
+<div class="panel-sub">Shows SKILLabUs and all external actors/systems it interacts with. Based on C4 Level-1 context view.</div>
+<div class="diag-card">
+<svg class="diag" viewBox="0 0 640 460" role="img">
+<title>SKILLabUs System Context Diagram</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<!-- Central System -->
+<rect x="220" y="170" width="200" height="90" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/>
+<text x="320" y="207" text-anchor="middle" font-size="14" font-weight="500" fill="#3C3489">SKILLabUs</text>
+<text x="320" y="225" text-anchor="middle" font-size="11" fill="#534AB7">AI-powered LMS</text>
+<text x="320" y="243" text-anchor="middle" font-size="10" fill="#7F77DD">ASP.NET Core + React</text>
+<!-- Actors -->
+<!-- Student -->
+<rect x="30" y="60" width="110" height="54" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="85" y="83" text-anchor="middle" font-size="12" font-weight="500" fill="#085041">Student</text>
+<text x="85" y="99" text-anchor="middle" font-size="10" fill="#0F6E56">Learner / User</text>
+<!-- Instructor -->
+<rect x="30" y="190" width="110" height="54" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="85" y="213" text-anchor="middle" font-size="12" font-weight="500" fill="#085041">Instructor</text>
+<text x="85" y="229" text-anchor="middle" font-size="10" fill="#0F6E56">Course Creator</text>
+<!-- Admin -->
+<rect x="30" y="320" width="110" height="54" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="85" y="343" text-anchor="middle" font-size="12" font-weight="500" fill="#085041">Admin</text>
+<text x="85" y="359" text-anchor="middle" font-size="10" fill="#0F6E56">Platform Manager</text>
+<!-- Gus AI -->
+<rect x="500" y="60" width="120" height="54" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="560" y="83" text-anchor="middle" font-size="12" font-weight="500" fill="#633806">Gus AI Service</text>
+<text x="560" y="99" text-anchor="middle" font-size="10" fill="#854F0B">OpenAI / Ollama</text>
+<!-- Email -->
+<rect x="500" y="190" width="120" height="54" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="560" y="213" text-anchor="middle" font-size="12" font-weight="500" fill="#4A1B0C">Email Service</text>
+<text x="560" y="229" text-anchor="middle" font-size="10" fill="#993C1D">SMTP / SendGrid</text>
+<!-- Auth -->
+<rect x="500" y="320" width="120" height="54" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="560" y="343" text-anchor="middle" font-size="12" font-weight="500" fill="#4A1B0C">Auth Service</text>
+<text x="560" y="359" text-anchor="middle" font-size="10" fill="#993C1D">JWT / Identity</text>
+<!-- PostgreSQL -->
+<rect x="240" y="370" width="160" height="54" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="320" y="393" text-anchor="middle" font-size="12" font-weight="500" fill="#042C53">PostgreSQL</text>
+<text x="320" y="409" text-anchor="middle" font-size="10" fill="#185FA5">Supabase / EF Core</text>
+<!-- Lines -->
+<line x1="140" y1="87" x2="218" y2="200" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#arr)"/>
+<text x="165" y="145" font-size="10" fill="#0F6E56">enroll, learn, chat</text>
+<line x1="140" y1="217" x2="218" y2="217" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#arr)"/>
+<text x="152" y="210" font-size="10" fill="#0F6E56">create courses</text>
+<line x1="140" y1="347" x2="218" y2="245" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#arr)"/>
+<text x="155" y="310" font-size="10" fill="#0F6E56">manage platform</text>
+<line x1="422" y1="200" x2="498" y2="87" stroke="#854F0B" stroke-width="0.8" marker-end="url(#arr)"/>
+<text x="440" y="145" font-size="10" fill="#854F0B">AI requests/resp</text>
+<line x1="422" y1="215" x2="498" y2="215" stroke="#993C1D" stroke-width="0.8" marker-end="url(#arr)"/>
+<text x="430" y="209" font-size="10" fill="#993C1D">notifications</text>
+<line x1="422" y1="240" x2="498" y2="340" stroke="#993C1D" stroke-width="0.8" marker-end="url(#arr)"/>
+<text x="440" y="305" font-size="10" fill="#993C1D">tokens / auth</text>
+<line x1="320" y1="262" x2="320" y2="368" stroke="#185FA5" stroke-width="0.8" marker-end="url(#arr)"/>
+<text x="326" y="320" font-size="10" fill="#185FA5">persist data</text>
+</svg>
+</div>
+<div class="note-box">«system» SKILLabUs is the central LMS. All human actors interact through the React frontend. External services (Gus AI, Email, Auth) are called via ASP.NET Core API. PostgreSQL is the primary persistence layer via Entity Framework Core.</div>
+</div>
+
+<!-- 2. USE CASE -->
+<div class="panel" id="p-usecase">
+<div class="panel-title">Use Case Diagram</div>
+<div class="panel-sub">All use cases grouped by actor with include/extend relationships.</div>
+<div class="diag-card">
+<svg class="diag" viewBox="0 0 640 680" role="img">
+<title>SKILLabUs Use Case Diagram</title>
+<defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<!-- System boundary -->
+<rect x="110" y="20" width="430" height="645" rx="12" fill="none" stroke="#534AB7" stroke-width="1" stroke-dasharray="6 3"/>
+<text x="325" y="42" text-anchor="middle" font-size="12" font-weight="500" fill="#534AB7">SKILLabUs LMS System</text>
+
+<!-- Student Use Cases -->
+<text x="160" y="68" font-size="10" font-weight="500" fill="#0F6E56">«Student»</text>
+<ellipse cx="210" cy="90" rx="52" ry="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="210" y="94" text-anchor="middle" font-size="10" fill="#085041">Register / Login</text>
+<ellipse cx="370" cy="90" rx="52" ry="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="370" y="94" text-anchor="middle" font-size="10" fill="#085041">Browse Courses</text>
+<ellipse cx="210" cy="130" rx="52" ry="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="210" y="134" text-anchor="middle" font-size="10" fill="#085041">Enroll in Course</text>
+<ellipse cx="370" cy="130" rx="52" ry="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="370" y="134" text-anchor="middle" font-size="10" fill="#085041">View Lessons</text>
+<ellipse cx="210" cy="170" rx="52" ry="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="210" y="174" text-anchor="middle" font-size="10" fill="#085041">Take Quiz</text>
+<ellipse cx="370" cy="170" rx="52" ry="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="370" y="174" text-anchor="middle" font-size="10" fill="#085041">View Progress</text>
+<ellipse cx="210" cy="210" rx="52" ry="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="210" y="214" text-anchor="middle" font-size="10" fill="#085041">Chat with Gus</text>
+<ellipse cx="370" cy="210" rx="52" ry="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="370" y="214" text-anchor="middle" font-size="10" fill="#085041">Generate Flashcards</text>
+<ellipse cx="290" cy="250" rx="60" ry="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="290" y="254" text-anchor="middle" font-size="10" fill="#085041">Generate Study Plan</text>
+<ellipse cx="480" cy="170" rx="56" ry="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="480" y="174" text-anchor="middle" font-size="10" fill="#085041">Download Certificate</text>
+<ellipse cx="480" cy="210" rx="56" ry="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/><text x="480" y="214" text-anchor="middle" font-size="10" fill="#085041">AI Recommendations</text>
+
+<!-- Instructor Use Cases -->
+<text x="160" y="290" font-size="10" font-weight="500" fill="#185FA5">«Instructor»</text>
+<ellipse cx="210" cy="312" rx="52" ry="13" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/><text x="210" y="316" text-anchor="middle" font-size="10" fill="#042C53">Create Course</text>
+<ellipse cx="370" cy="312" rx="52" ry="13" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/><text x="370" y="316" text-anchor="middle" font-size="10" fill="#042C53">Manage Lessons</text>
+<ellipse cx="210" cy="352" rx="52" ry="13" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/><text x="210" y="356" text-anchor="middle" font-size="10" fill="#042C53">Create Quiz</text>
+<ellipse cx="370" cy="352" rx="52" ry="13" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/><text x="370" y="356" text-anchor="middle" font-size="10" fill="#042C53">Generate AI Quiz</text>
+<ellipse cx="290" cy="392" rx="52" ry="13" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/><text x="290" y="396" text-anchor="middle" font-size="10" fill="#042C53">View Analytics</text>
+<ellipse cx="480" cy="352" rx="56" ry="13" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/><text x="480" y="356" text-anchor="middle" font-size="10" fill="#042C53">Track Performance</text>
+
+<!-- Admin Use Cases -->
+<text x="160" y="430" font-size="10" font-weight="500" fill="#993C1D">«Admin»</text>
+<ellipse cx="210" cy="452" rx="52" ry="13" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/><text x="210" y="456" text-anchor="middle" font-size="10" fill="#4A1B0C">Manage Users</text>
+<ellipse cx="370" cy="452" rx="52" ry="13" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/><text x="370" y="456" text-anchor="middle" font-size="10" fill="#4A1B0C">Manage Courses</text>
+<ellipse cx="210" cy="492" rx="52" ry="13" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/><text x="210" y="496" text-anchor="middle" font-size="10" fill="#4A1B0C">Manage Reports</text>
+<ellipse cx="370" cy="492" rx="52" ry="13" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/><text x="370" y="496" text-anchor="middle" font-size="10" fill="#4A1B0C">Configure AI</text>
+<ellipse cx="290" cy="532" rx="60" ry="13" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/><text x="290" y="536" text-anchor="middle" font-size="10" fill="#4A1B0C">Platform Analytics</text>
+<ellipse cx="480" cy="492" rx="56" ry="13" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/><text x="480" y="496" text-anchor="middle" font-size="10" fill="#4A1B0C">Monitor AI Usage</text>
+
+<!-- Gus AI actor -->
+<text x="160" y="572" font-size="10" font-weight="500" fill="#854F0B">«Gus AI»</text>
+<ellipse cx="250" cy="592" rx="64" ry="13" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/><text x="250" y="596" text-anchor="middle" font-size="10" fill="#633806">Provide AI Response</text>
+<ellipse cx="420" cy="592" rx="68" ry="13" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/><text x="420" y="596" text-anchor="middle" font-size="10" fill="#633806">Generate Quiz Content</text>
+<ellipse cx="335" cy="628" rx="64" ry="13" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/><text x="335" y="632" text-anchor="middle" font-size="10" fill="#633806">Analyze Skill Gaps</text>
+
+<!-- include/extend arrows -->
+<line x1="210" y1="183" x2="210" y2="197" stroke="#534AB7" stroke-width="0.6" stroke-dasharray="4 2" marker-end="url(#arr2)"/>
+<text x="214" y="192" font-size="9" fill="#534AB7">«include»</text>
+<line x1="210" y1="223" x2="250" y2="579" stroke="#854F0B" stroke-width="0.6" stroke-dasharray="4 2" marker-end="url(#arr2)"/>
+<line x1="370" y1="365" x2="420" y2="579" stroke="#854F0B" stroke-width="0.6" stroke-dasharray="4 2" marker-end="url(#arr2)"/>
+<line x1="210" y1="365" x2="210" y2="325" stroke="#534AB7" stroke-width="0.6" stroke-dasharray="4 2" marker-end="url(#arr2)"/>
+<text x="214" y="347" font-size="9" fill="#534AB7">«extend»</text>
+
+<!-- Actor stickfigures left side -->
+<circle cx="52" cy="100" r="9" fill="none" stroke="#0F6E56" stroke-width="1.2"/>
+<line x1="52" y1="109" x2="52" y2="135" stroke="#0F6E56" stroke-width="1.2"/>
+<line x1="35" y1="120" x2="69" y2="120" stroke="#0F6E56" stroke-width="1.2"/>
+<line x1="52" y1="135" x2="38" y2="155" stroke="#0F6E56" stroke-width="1.2"/>
+<line x1="52" y1="135" x2="66" y2="155" stroke="#0F6E56" stroke-width="1.2"/>
+<text x="52" y="168" text-anchor="middle" font-size="10" font-weight="500" fill="#085041">Student</text>
+<line x1="62" y1="110" x2="155" y2="90" stroke="#0F6E56" stroke-width="0.5"/>
+<line x1="62" y1="125" x2="155" y2="130" stroke="#0F6E56" stroke-width="0.5"/>
+<line x1="62" y1="130" x2="155" y2="170" stroke="#0F6E56" stroke-width="0.5"/>
+<line x1="62" y1="130" x2="155" y2="210" stroke="#0F6E56" stroke-width="0.5"/>
+
+<circle cx="52" cy="330" r="9" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="52" y1="339" x2="52" y2="365" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="35" y1="350" x2="69" y2="350" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="52" y1="365" x2="38" y2="385" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="52" y1="365" x2="66" y2="385" stroke="#185FA5" stroke-width="1.2"/>
+<text x="52" y="398" text-anchor="middle" font-size="10" font-weight="500" fill="#042C53">Instructor</text>
+<line x1="62" y1="340" x2="155" y2="312" stroke="#185FA5" stroke-width="0.5"/>
+<line x1="62" y1="350" x2="155" y2="352" stroke="#185FA5" stroke-width="0.5"/>
+
+<circle cx="52" cy="462" r="9" fill="none" stroke="#993C1D" stroke-width="1.2"/>
+<line x1="52" y1="471" x2="52" y2="497" stroke="#993C1D" stroke-width="1.2"/>
+<line x1="35" y1="482" x2="69" y2="482" stroke="#993C1D" stroke-width="1.2"/>
+<line x1="52" y1="497" x2="38" y2="517" stroke="#993C1D" stroke-width="1.2"/>
+<line x1="52" y1="497" x2="66" y2="517" stroke="#993C1D" stroke-width="1.2"/>
+<text x="52" y="530" text-anchor="middle" font-size="10" font-weight="500" fill="#4A1B0C">Admin</text>
+<line x1="62" y1="472" x2="155" y2="452" stroke="#993C1D" stroke-width="0.5"/>
+<line x1="62" y1="482" x2="155" y2="492" stroke="#993C1D" stroke-width="0.5"/>
+</svg>
+</div>
+<div class="note-box">Dashed arrows = «include» / «extend» dependency. Gus AI is a secondary actor invoked by Chat, Generate Flashcards, Generate Study Plan, and Generate AI Quiz use cases. Admin inherits Instructor capabilities.</div>
+</div>
+
+<!-- 2b. USE CASE DESCRIPTIONS -->
+<div class="panel" id="p-ucdesc">
+<div class="panel-title">Use Case Descriptions</div>
+<div class="panel-sub">Structured narrative descriptions for all major use cases. Format: UC-ID · Name · Actors · Pre/Postconditions · Main Flow · Alternate/Exception Flows.</div>
+
+<style>
+.uc-block{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:18px;overflow:hidden;font-size:12px}
+.uc-header{display:flex;align-items:center;gap:10px;background:var(--accent);padding:9px 14px}
+.uc-id{font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.22);padding:2px 8px;border-radius:4px;font-family:var(--font-mono)}
+.uc-name{font-size:13px;font-weight:600;color:#fff}
+.uc-actor-badge{margin-left:auto;font-size:10px;background:rgba(255,255,255,.18);color:#fff;padding:2px 8px;border-radius:10px}
+.uc-body{display:grid;grid-template-columns:1fr 1fr;background:var(--color-background-primary)}
+.uc-cell{padding:10px 14px;border-right:0.5px solid var(--color-border-tertiary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.uc-cell:nth-child(2n){border-right:none}
+.uc-cell-full{grid-column:1/-1;padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.uc-cell:last-child,.uc-cell-full:last-child{border-bottom:none}
+.uc-label{font-size:10px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.uc-val{color:var(--color-text-secondary);line-height:1.6}
+.uc-val ol,.uc-val ul{padding-left:16px;margin:0}
+.uc-val li{margin-bottom:3px}
+.uc-alt{color:#B05535}
+.uc-exc{color:#993C1D}
+</style>
+
+<!-- UC-01 -->
+<div class="uc-block">
+  <div class="uc-header"><span class="uc-id">UC-01</span><span class="uc-name">Register / Login</span><span class="uc-actor-badge">Primary: Student · Secondary: Auth Service</span></div>
+  <div class="uc-body">
+    <div class="uc-cell"><div class="uc-label">Preconditions</div><div class="uc-val"><ul><li>User is not currently authenticated</li><li>System is online; Auth Service available</li></ul></div></div>
+    <div class="uc-cell"><div class="uc-label">Postconditions</div><div class="uc-val"><ul><li>Authenticated session token issued (JWT)</li><li>User record exists in DB; last-login updated</li></ul></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Main Flow</div><div class="uc-val"><ol><li>User navigates to /register or /login</li><li>User submits credentials (email + password)</li><li>System validates format; Auth Service verifies credentials</li><li>JWT access + refresh tokens issued and stored (httpOnly cookie)</li><li>User redirected to dashboard</li></ol></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Alternate / Exception Flows</div><div class="uc-val uc-alt"><ul><li><b>A1 – Registration:</b> User fills registration form → system hashes password → checks email uniqueness → creates record → sends verification email → redirects to login</li><li><b>E1 – Invalid credentials:</b> Auth Service returns 401 → system shows "Invalid email or password" → max 5 attempts before 15-min lockout</li><li><b>E2 – Duplicate email:</b> 409 conflict → "Email already registered" message shown</li><li><b>E3 – Auth Service down:</b> 503 shown → user advised to retry</li></ul></div></div>
+  </div>
+</div>
+
+<!-- UC-02 -->
+<div class="uc-block">
+  <div class="uc-header"><span class="uc-id">UC-02</span><span class="uc-name">Enroll in Course</span><span class="uc-actor-badge">Primary: Student</span></div>
+  <div class="uc-body">
+    <div class="uc-cell"><div class="uc-label">Preconditions</div><div class="uc-val"><ul><li>Student is authenticated</li><li>Target course exists and is in Published state</li><li>Student not already enrolled</li></ul></div></div>
+    <div class="uc-cell"><div class="uc-label">Postconditions</div><div class="uc-val"><ul><li>Enrollment record created (status: Active)</li><li>Student gains access to course lessons</li><li>Confirmation email sent</li></ul></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Main Flow</div><div class="uc-val"><ol><li>Student browses course catalog and selects a course</li><li>System displays course detail (description, lessons, instructor)</li><li>Student clicks "Enroll Now"</li><li>System checks prerequisites and seat availability</li><li>Enrollment record created; progress tracker initialised at 0%</li><li>Welcome email dispatched via Email Service</li><li>Student redirected to course content page</li></ol></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Alternate / Exception Flows</div><div class="uc-val uc-alt"><ul><li><b>A1 – Already enrolled:</b> System detects duplicate → shows "Continue Learning" button instead of "Enroll"</li><li><b>A2 – Prerequisite not met:</b> System lists missing prerequisites → blocks enrollment until completed</li><li><b>E1 – Course full:</b> Enrollment cap reached → "Join Waitlist" option presented</li><li><b>E2 – Course unpublished mid-flow:</b> 404 → user notified course is no longer available</li></ul></div></div>
+  </div>
+</div>
+
+<!-- UC-03 -->
+<div class="uc-block">
+  <div class="uc-header"><span class="uc-id">UC-03</span><span class="uc-name">Take Quiz</span><span class="uc-actor-badge">Primary: Student · Include: Grade Attempt</span></div>
+  <div class="uc-body">
+    <div class="uc-cell"><div class="uc-label">Preconditions</div><div class="uc-val"><ul><li>Student is enrolled in the course</li><li>Quiz is Published and attempt limit not exceeded</li><li>Associated lesson marked complete (if required)</li></ul></div></div>
+    <div class="uc-cell"><div class="uc-label">Postconditions</div><div class="uc-val"><ul><li>QuizAttempt record saved with score and answers</li><li>Course progress percentage recalculated</li><li>Certificate issued if final quiz passes threshold</li></ul></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Main Flow</div><div class="uc-val"><ol><li>Student opens a quiz from the lesson page</li><li>System loads questions (randomised if configured) and starts countdown timer</li><li>Student answers each question (MCQ / True-False / Short Answer)</li><li>Student submits; system auto-submits if timer expires</li><li>System grades attempt, stores answers, calculates score</li><li>Results page shown: score, correct answers, explanations</li><li>Progress and streak updated; domain events fired</li></ol></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Alternate / Exception Flows</div><div class="uc-val uc-alt"><ul><li><b>A1 – Timer expires:</b> System auto-submits with answers given so far</li><li><b>A2 – Retake allowed:</b> Student may retake up to attempt limit; best/last score policy applied per quiz config</li><li><b>E1 – Connection lost:</b> Answers cached locally; on reconnect, attempt resumed if within time window</li><li><b>E2 – Attempt limit reached:</b> Quiz locked → contact instructor message displayed</li></ul></div></div>
+  </div>
+</div>
+
+<!-- UC-04 -->
+<div class="uc-block">
+  <div class="uc-header"><span class="uc-id">UC-04</span><span class="uc-name">Chat with Gus (AI Tutor)</span><span class="uc-actor-badge">Primary: Student · Secondary: Gus AI Service</span></div>
+  <div class="uc-body">
+    <div class="uc-cell"><div class="uc-label">Preconditions</div><div class="uc-val"><ul><li>Student is authenticated and enrolled</li><li>Gus AI Service and LLM Provider are reachable</li></ul></div></div>
+    <div class="uc-cell"><div class="uc-label">Postconditions</div><div class="uc-val"><ul><li>Conversation persisted in DB (ConversationId + messages)</li><li>Token usage logged for cost tracking</li></ul></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Main Flow</div><div class="uc-val"><ol><li>Student opens the Gus chat panel on any page</li><li>Student types a question or selects a suggested prompt</li><li>System sends message + conversation history + user context to Gus Orchestrator</li><li>Gus Context Builder enriches request with course/skill data</li><li>Prompt Manager selects appropriate template; LLM Client calls provider</li><li>Streaming response returned to UI token-by-token</li><li>Response and metadata (tokens, latency) saved to conversation log</li></ol></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Alternate / Exception Flows</div><div class="uc-val uc-alt"><ul><li><b>A1 – Follow-up question:</b> Conversation Manager injects prior history into context window; prior turns summarised if token budget exceeded</li><li><b>A2 – Study Plan requested:</b> Gus delegates to Study Planner specialist; returns structured plan (extend: Generate Study Plan)</li><li><b>E1 – LLM timeout (&gt;30s):</b> Graceful error shown; fallback to cached similar response if available</li><li><b>E2 – Offensive content detected:</b> Content filter blocks prompt; user warned</li></ul></div></div>
+  </div>
+</div>
+
+<!-- UC-05 -->
+<div class="uc-block">
+  <div class="uc-header"><span class="uc-id">UC-05</span><span class="uc-name">Generate AI Quiz</span><span class="uc-actor-badge">Primary: Instructor · Secondary: Gus AI Service</span></div>
+  <div class="uc-body">
+    <div class="uc-cell"><div class="uc-label">Preconditions</div><div class="uc-val"><ul><li>Instructor authenticated with Instructor role</li><li>Lesson/course content exists as source material</li><li>Gus AI Service available</li></ul></div></div>
+    <div class="uc-cell"><div class="uc-label">Postconditions</div><div class="uc-val"><ul><li>Draft quiz saved with AI-generated questions</li><li>Instructor can review, edit, and publish</li></ul></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Main Flow</div><div class="uc-val"><ol><li>Instructor navigates to course → Quizzes → "Generate with AI"</li><li>Instructor selects source lesson(s), question types (MCQ, T/F, Short Answer), and count</li><li>System sends lesson content + parameters to Gus Quiz Generator</li><li>Gus returns JSON array of question objects with options and correct answers</li><li>System saves questions as Draft quiz and renders preview</li><li>Instructor reviews, edits questions if needed, then publishes</li></ol></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Alternate / Exception Flows</div><div class="uc-val uc-alt"><ul><li><b>A1 – Low-quality output:</b> Instructor clicks "Regenerate" → Gus produces alternate set with different seed</li><li><b>A2 – Mixed manual + AI:</b> Instructor keeps AI questions and adds manual ones in the same quiz</li><li><b>E1 – Lesson content too short:</b> Gus returns warning; system prompts instructor to add more source material</li><li><b>E2 – AI Service unavailable:</b> Manual quiz creation offered as fallback</li></ul></div></div>
+  </div>
+</div>
+
+<!-- UC-06 -->
+<div class="uc-block">
+  <div class="uc-header"><span class="uc-id">UC-06</span><span class="uc-name">View Progress / Download Certificate</span><span class="uc-actor-badge">Primary: Student</span></div>
+  <div class="uc-body">
+    <div class="uc-cell"><div class="uc-label">Preconditions</div><div class="uc-val"><ul><li>Student is enrolled in at least one course</li><li>At least one lesson/quiz attempt recorded</li></ul></div></div>
+    <div class="uc-cell"><div class="uc-label">Postconditions</div><div class="uc-val"><ul><li>Progress dashboard rendered from live data</li><li>Certificate PDF generated and downloadable if course completed</li></ul></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Main Flow</div><div class="uc-val"><ol><li>Student opens "My Progress" dashboard</li><li>System aggregates completion %, quiz scores, streak, time-on-task per course</li><li>Skill gap radar chart and study plan adherence displayed</li><li>For completed courses (100% + passed final quiz): "Download Certificate" button available</li><li>Student clicks download; system generates signed PDF certificate with unique hash</li></ol></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Alternate / Exception Flows</div><div class="uc-val uc-alt"><ul><li><b>A1 – Course not yet complete:</b> Certificate button hidden; completion percentage and remaining items shown</li><li><b>E1 – PDF generation fails:</b> User notified; retry link shown; admin alerted via error log</li></ul></div></div>
+  </div>
+</div>
+
+<!-- UC-07 -->
+<div class="uc-block">
+  <div class="uc-header"><span class="uc-id">UC-07</span><span class="uc-name">Manage Users (Admin)</span><span class="uc-actor-badge">Primary: Admin</span></div>
+  <div class="uc-body">
+    <div class="uc-cell"><div class="uc-label">Preconditions</div><div class="uc-val"><ul><li>Requestor authenticated with Admin role</li><li>Target user account exists (for edit/delete)</li></ul></div></div>
+    <div class="uc-cell"><div class="uc-label">Postconditions</div><div class="uc-val"><ul><li>User record updated/created/deactivated in DB</li><li>Affected user notified by email if role or status changed</li></ul></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Main Flow</div><div class="uc-val"><ol><li>Admin navigates to Admin Panel → Users</li><li>Admin searches/filters user list by name, role, or status</li><li>Admin selects a user and chooses action: View, Edit Role, Suspend, or Delete</li><li>System validates action (cannot delete own account; cannot delete last admin)</li><li>Change persisted; audit log entry created; notification email sent</li></ol></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Alternate / Exception Flows</div><div class="uc-val uc-alt"><ul><li><b>A1 – Bulk action:</b> Admin selects multiple users → applies role change or suspension in batch</li><li><b>E1 – Last Admin guard:</b> System blocks deletion of last admin account with error message</li><li><b>E2 – Active enrollments on delete:</b> System warns that enrollments will be archived; requires confirmation</li></ul></div></div>
+  </div>
+</div>
+
+<!-- UC-08 -->
+<div class="uc-block">
+  <div class="uc-header"><span class="uc-id">UC-08</span><span class="uc-name">Generate Study Plan</span><span class="uc-actor-badge">Primary: Student · Secondary: Gus AI (Planner)</span></div>
+  <div class="uc-body">
+    <div class="uc-cell"><div class="uc-label">Preconditions</div><div class="uc-val"><ul><li>Student authenticated and has at least one active enrollment</li><li>Gus Planner component available</li></ul></div></div>
+    <div class="uc-cell"><div class="uc-label">Postconditions</div><div class="uc-val"><ul><li>StudyPlan record created with weekly sessions and milestones</li><li>Calendar integration (if enabled) creates reminder events</li></ul></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Main Flow</div><div class="uc-val"><ol><li>Student opens Gus and requests a study plan ("Help me plan my week")</li><li>Gus Orchestrator delegates to Study Planner with student profile, enrolled courses, quiz scores, and deadline data</li><li>Planner generates day-by-day schedule with time estimates per lesson/topic</li><li>Plan rendered as interactive timeline in dashboard</li><li>Student confirms or adjusts plan; saved to StudyPlan table</li></ol></div></div>
+    <div class="uc-cell-full"><div class="uc-label">Alternate / Exception Flows</div><div class="uc-val uc-alt"><ul><li><b>A1 – No deadlines set:</b> Gus asks student for target completion date before generating plan</li><li><b>A2 – Overloaded schedule:</b> Gus warns student the plan is intensive and suggests distributing over longer period</li><li><b>E1 – No enrollments:</b> Gus prompts student to enroll in a course first</li></ul></div></div>
+  </div>
+</div>
+
+</div>
+
+<!-- 3. DOMAIN MODEL -->
+<div class="panel" id="p-domain">
+<div class="panel-title">Domain Model / Conceptual Class Diagram</div>
+<div class="panel-sub">Key domain entities, relationships, and multiplicities. Aggregation shown with ◇, composition with ◆, inheritance with open arrow.</div>
+<div class="diag-card" style="overflow-x:auto">
+<svg class="diag" viewBox="0 0 640 740" role="img">
+<title>SKILLabUs Domain Class Diagram</title>
+<defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="inh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="var(--color-background-primary)" stroke="context-stroke" stroke-width="1.2"/></marker></defs>
+
+<!-- User (abstract) -->
+<rect x="240" y="20" width="160" height="54" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="320" y="40" text-anchor="middle" font-size="11" font-style="italic" fill="#3C3489">«abstract»</text>
+<text x="320" y="56" text-anchor="middle" font-size="12" font-weight="500" fill="#3C3489">User</text>
+<text x="320" y="68" text-anchor="middle" font-size="9" fill="#7F77DD">id, name, email, passwordHash, role</text>
+<!-- Inheritance -->
+<line x1="180" y1="100" x2="240" y2="74" stroke="#534AB7" stroke-width="0.8" marker-end="url(#inh)"/>
+<line x1="320" y1="100" x2="320" y2="74" stroke="#534AB7" stroke-width="0.8" marker-end="url(#inh)"/>
+<line x1="460" y1="100" x2="400" y2="74" stroke="#534AB7" stroke-width="0.8" marker-end="url(#inh)"/>
+<!-- Student -->
+<rect x="110" y="100" width="140" height="54" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="180" y="120" text-anchor="middle" font-size="12" font-weight="500" fill="#085041">Student</text>
+<text x="180" y="135" text-anchor="middle" font-size="9" fill="#0F6E56">enrollmentDate, skillLevel</text>
+<text x="180" y="148" text-anchor="middle" font-size="9" fill="#0F6E56">+getProgress(), +getCerts()</text>
+<!-- Instructor -->
+<rect x="250" y="100" width="140" height="54" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/>
+<text x="320" y="120" text-anchor="middle" font-size="12" font-weight="500" fill="#042C53">Instructor</text>
+<text x="320" y="135" text-anchor="middle" font-size="9" fill="#185FA5">bio, rating, expertiseAreas</text>
+<text x="320" y="148" text-anchor="middle" font-size="9" fill="#185FA5">+createCourse(), +getAnalytics()</text>
+<!-- Admin -->
+<rect x="400" y="100" width="130" height="54" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="465" y="120" text-anchor="middle" font-size="12" font-weight="500" fill="#4A1B0C">Admin</text>
+<text x="465" y="135" text-anchor="middle" font-size="9" fill="#993C1D">permissions, lastLogin</text>
+<text x="465" y="148" text-anchor="middle" font-size="9" fill="#993C1D">+manageUsers(), +viewReports()</text>
+
+<!-- Course -->
+<rect x="30" y="230" width="150" height="64" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="105" y="250" text-anchor="middle" font-size="12" font-weight="500" fill="#3C3489">Course</text>
+<text x="105" y="264" text-anchor="middle" font-size="9" fill="#7F77DD">id, title, description, status</text>
+<text x="105" y="277" text-anchor="middle" font-size="9" fill="#7F77DD">level, price, thumbnailUrl</text>
+<text x="105" y="290" text-anchor="middle" font-size="9" fill="#534AB7">+publish(), +archive()</text>
+
+<!-- Enrollment -->
+<rect x="220" y="230" width="140" height="64" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="290" y="250" text-anchor="middle" font-size="12" font-weight="500" fill="#085041">Enrollment</text>
+<text x="290" y="264" text-anchor="middle" font-size="9" fill="#0F6E56">id, enrolledAt, status</text>
+<text x="290" y="277" text-anchor="middle" font-size="9" fill="#0F6E56">completedAt, progressPct</text>
+<text x="290" y="290" text-anchor="middle" font-size="9" fill="#0F6E56">+drop(), +complete()</text>
+
+<!-- Lesson -->
+<rect x="30" y="360" width="140" height="60" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="100" y="380" text-anchor="middle" font-size="12" font-weight="500" fill="#633806">Lesson</text>
+<text x="100" y="394" text-anchor="middle" font-size="9" fill="#854F0B">id, title, order, duration</text>
+<text x="100" y="407" text-anchor="middle" font-size="9" fill="#854F0B">type, isPublished</text>
+<text x="100" y="418" text-anchor="middle" font-size="9" fill="#BA7517">+markComplete()</text>
+
+<!-- Quiz -->
+<rect x="220" y="360" width="140" height="60" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="290" y="380" text-anchor="middle" font-size="12" font-weight="500" fill="#633806">Quiz</text>
+<text x="290" y="394" text-anchor="middle" font-size="9" fill="#854F0B">id, title, passMark, timeLimit</text>
+<text x="290" y="407" text-anchor="middle" font-size="9" fill="#854F0B">isAIGenerated, shuffleQ</text>
+<text x="290" y="418" text-anchor="middle" font-size="9" fill="#BA7517">+grade(), +generateByAI()</text>
+
+<!-- Progress -->
+<rect x="400" y="230" width="130" height="60" rx="6" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.8"/>
+<text x="465" y="250" text-anchor="middle" font-size="12" font-weight="500" fill="#173404">Progress</text>
+<text x="465" y="264" text-anchor="middle" font-size="9" fill="#3B6D11">id, lessonsCompleted</text>
+<text x="465" y="277" text-anchor="middle" font-size="9" fill="#3B6D11">quizScore, lastActivity</text>
+<text x="465" y="290" text-anchor="middle" font-size="9" fill="#27500A">+calculate(), +update()</text>
+
+<!-- Certificate -->
+<rect x="540" y="230" width="90" height="54" rx="6" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.8"/>
+<text x="585" y="250" text-anchor="middle" font-size="12" font-weight="500" fill="#173404">Certificate</text>
+<text x="585" y="264" text-anchor="middle" font-size="9" fill="#3B6D11">id, issuedAt</text>
+<text x="585" y="278" text-anchor="middle" font-size="9" fill="#27500A">+download()</text>
+
+<!-- AIConversation -->
+<rect x="400" y="360" width="140" height="60" rx="6" fill="#FBEAF0" stroke="#993556" stroke-width="0.8"/>
+<text x="470" y="380" text-anchor="middle" font-size="12" font-weight="500" fill="#4B1528">AIConversation</text>
+<text x="470" y="394" text-anchor="middle" font-size="9" fill="#993556">id, context, createdAt</text>
+<text x="470" y="407" text-anchor="middle" font-size="9" fill="#993556">status, totalTokens</text>
+<text x="470" y="418" text-anchor="middle" font-size="9" fill="#72243E">+archive(), +resume()</text>
+
+<!-- StudyPlan -->
+<rect x="30" y="490" width="130" height="54" rx="6" fill="#FBEAF0" stroke="#993556" stroke-width="0.8"/>
+<text x="95" y="510" text-anchor="middle" font-size="12" font-weight="500" fill="#4B1528">StudyPlan</text>
+<text x="95" y="524" text-anchor="middle" font-size="9" fill="#993556">id, goal, startDate</text>
+<text x="95" y="538" text-anchor="middle" font-size="9" fill="#72243E">+generate(), +update()</text>
+
+<!-- Flashcard -->
+<rect x="190" y="490" width="120" height="54" rx="6" fill="#FBEAF0" stroke="#993556" stroke-width="0.8"/>
+<text x="250" y="510" text-anchor="middle" font-size="12" font-weight="500" fill="#4B1528">Flashcard</text>
+<text x="250" y="524" text-anchor="middle" font-size="9" fill="#993556">id, front, back, deck</text>
+<text x="250" y="538" text-anchor="middle" font-size="9" fill="#72243E">+flip(), +review()</text>
+
+<!-- SkillPath -->
+<rect x="340" y="490" width="130" height="54" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/>
+<text x="405" y="510" text-anchor="middle" font-size="12" font-weight="500" fill="#042C53">SkillPath</text>
+<text x="405" y="524" text-anchor="middle" font-size="9" fill="#185FA5">id, name, targetSkill</text>
+<text x="405" y="538" text-anchor="middle" font-size="9" fill="#0C447C">+addNode(), +analyze()</text>
+
+<!-- Recommendation -->
+<rect x="500" y="490" width="130" height="54" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/>
+<text x="565" y="510" text-anchor="middle" font-size="12" font-weight="500" fill="#042C53">Recommendation</text>
+<text x="565" y="524" text-anchor="middle" font-size="9" fill="#185FA5">id, type, score</text>
+<text x="565" y="538" text-anchor="middle" font-size="9" fill="#0C447C">+generate(), +dismiss()</text>
+
+<!-- Notification -->
+<rect x="200" y="610" width="130" height="48" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="265" y="630" text-anchor="middle" font-size="12" font-weight="500" fill="#2C2C2A">Notification</text>
+<text x="265" y="644" text-anchor="middle" font-size="9" fill="#5F5E5A">id, message, isRead, type</text>
+<text x="265" y="656" text-anchor="middle" font-size="9" fill="#444441">+markRead(), +send()</text>
+
+<!-- AnalyticsReport -->
+<rect x="370" y="610" width="130" height="48" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="435" y="630" text-anchor="middle" font-size="12" font-weight="500" fill="#2C2C2A">AnalyticsReport</text>
+<text x="435" y="644" text-anchor="middle" font-size="9" fill="#5F5E5A">id, type, period, data</text>
+<text x="435" y="656" text-anchor="middle" font-size="9" fill="#444441">+generate(), +export()</text>
+
+<!-- Relationships -->
+<line x1="180" y1="154" x2="105" y2="228" stroke="#534AB7" stroke-width="0.7" marker-end="url(#arr3)"/>
+<text x="115" y="200" font-size="9" fill="#534AB7">1  *</text>
+<line x1="180" y1="154" x2="290" y2="228" stroke="#534AB7" stroke-width="0.7" marker-end="url(#arr3)"/>
+<text x="240" y="195" font-size="9" fill="#534AB7">1  *</text>
+<line x1="290" y1="154" x2="105" y2="228" stroke="#185FA5" stroke-width="0.7"/>
+<text x="185" y="192" font-size="9" fill="#185FA5">1  *</text>
+<line x1="105" y1="294" x2="100" y2="358" stroke="#534AB7" stroke-width="0.7" stroke-dasharray="4 2"/>
+<text x="50" y="330" font-size="9" fill="#534AB7">◆ 1  1..*</text>
+<line x1="105" y1="294" x2="290" y2="358" stroke="#534AB7" stroke-width="0.7" stroke-dasharray="4 2"/>
+<text x="195" y="330" font-size="9" fill="#534AB7">◆ 1  *</text>
+<line x1="290" y1="294" x2="465" y2="228" stroke="#0F6E56" stroke-width="0.7"/>
+<text x="360" y="265" font-size="9" fill="#0F6E56">1  1</text>
+<line x1="465" y1="290" x2="585" y2="228" stroke="#3B6D11" stroke-width="0.7"/>
+<text x="525" y="262" font-size="9" fill="#3B6D11">1  *</text>
+<line x1="290" y1="420" x2="250" y2="488" stroke="#993556" stroke-width="0.7"/>
+<text x="255" y="457" font-size="9" fill="#993556">1  *</text>
+<line x1="470" y1="420" x2="405" y2="488" stroke="#185FA5" stroke-width="0.7"/>
+<text x="425" y="460" font-size="9" fill="#185FA5">1  *</text>
+<line x1="180" y1="154" x2="265" y2="608" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 2"/>
+<text x="200" y="400" font-size="9" fill="#5F5E5A">receives *</text>
+</svg>
+</div>
+<div class="note-box">◆ = composition (lifecycle dependency). ◇ = aggregation. Open triangle = inheritance. Dashed line = dependency. All multiplicities shown inline near relationship lines.</div>
+</div>
+
+<!-- 4. CLASS DIAGRAM -->
+<div class="panel" id="p-class">
+<div class="panel-title">Detailed Class Diagram</div>
+<div class="panel-sub">Software-level classes with properties, methods, access modifiers, and interfaces. Follows SOLID principles and clean architecture.</div>
+<div class="section-grid">
+<div class="mini-card">
+<h4>Auth Module</h4>
+<p class="attr">IAuthService<br/>+ Login(dto): TokenDto<br/>+ Register(dto): UserDto<br/>+ RefreshToken(token): TokenDto</p>
+<p class="attr" style="margin-top:8px">AuthService : IAuthService<br/>- _userRepo: IUserRepo<br/>- _tokenSvc: ITokenService<br/>- _hasher: IPasswordHasher</p>
+<p class="method">+ Login(dto): Task&lt;TokenDto&gt;<br/>+ Register(dto): Task&lt;UserDto&gt;</p>
+<p class="attr" style="margin-top:6px">TokenService : ITokenService<br/>- _config: JwtSettings<br/>+ GenerateToken(user): string<br/>+ ValidateToken(token): Claims</p>
+</div>
+<div class="mini-card">
+<h4>Course Module</h4>
+<p class="attr">ICourseService<br/>+ CreateCourse(dto): CourseDto<br/>+ UpdateCourse(id, dto): CourseDto<br/>+ DeleteCourse(id): void<br/>+ GetById(id): CourseDto<br/>+ Search(filter): Page&lt;CourseDto&gt;</p>
+<p class="attr" style="margin-top:8px">Course (Entity)<br/>- Id: Guid<br/>- Title: string<br/>- Status: CourseStatus<br/>- InstructorId: Guid<br/>- Lessons: List&lt;Lesson&gt;<br/>- Enrollments: ICollection&lt;Enrollment&gt;</p>
+<p class="method">+ Publish(): void<br/>+ Archive(): void<br/>+ AddLesson(lesson): void</p>
+</div>
+<div class="mini-card">
+<h4>Quiz Module</h4>
+<p class="attr">IQuizService<br/>+ CreateQuiz(dto): QuizDto<br/>+ GenerateAIQuiz(topic, n): QuizDto<br/>+ SubmitAttempt(dto): AttemptResultDto<br/>+ GetAttemptHistory(userId): List&lt;AttemptDto&gt;</p>
+<p class="attr" style="margin-top:8px">QuizAttempt (Entity)<br/>- Id: Guid<br/>- QuizId: Guid<br/>- StudentId: Guid<br/>- StartedAt: DateTime<br/>- SubmittedAt: DateTime?<br/>- Score: decimal<br/>- Answers: List&lt;SubmittedAnswer&gt;</p>
+<p class="method">+ Grade(): decimal<br/>+ Submit(): void</p>
+</div>
+<div class="mini-card">
+<h4>AI Module (Gus)</h4>
+<p class="attr">IGusAIService<br/>+ Chat(convoId, message): AIMessage<br/>+ GenerateQuiz(topic, n): List&lt;Question&gt;<br/>+ GenerateFlashcards(topic): List&lt;Flashcard&gt;<br/>+ BuildStudyPlan(goal): StudyPlan<br/>+ AnalyzeSkillGap(profile): GapReport</p>
+<p class="attr" style="margin-top:8px">PromptManager<br/>- _templates: Dict&lt;string, string&gt;<br/>+ Build(type, context): string<br/>+ LoadTemplate(key): string</p>
+<p class="method">GusAIService : IGusAIService<br/>- _llmClient: ILLMClient<br/>- _promptMgr: PromptManager<br/>- _convoRepo: IConvoRepo</p>
+</div>
+<div class="mini-card">
+<h4>Analytics Module</h4>
+<p class="attr">IAnalyticsService<br/>+ GetStudentProgress(id): ProgressDto<br/>+ GetCourseStats(id): CourseStatsDto<br/>+ GetPlatformReport(): ReportDto<br/>+ TrackEvent(event): void</p>
+<p class="attr" style="margin-top:8px">ProgressTracker<br/>- _progressRepo: IProgressRepo<br/>- _enrollRepo: IEnrollRepo<br/>+ Calculate(studentId, courseId): ProgressDto<br/>+ UpdateOnLessonComplete(lessonId): void</p>
+</div>
+<div class="mini-card">
+<h4>Interfaces / DI</h4>
+<p class="attr">IRepository&lt;T&gt;<br/>+ GetById(id): T<br/>+ GetAll(): IQueryable&lt;T&gt;<br/>+ Add(entity): void<br/>+ Update(entity): void<br/>+ Delete(id): void<br/>+ SaveChangesAsync(): Task</p>
+<p class="attr" style="margin-top:8px">IUnitOfWork<br/>+ Users: IUserRepo<br/>+ Courses: ICourseRepo<br/>+ Quizzes: IQuizRepo<br/>+ Enrollments: IEnrollmentRepo<br/>+ CommitAsync(): Task</p>
+<p class="method">AppDbContext : DbContext<br/>— all DbSets registered</p>
+</div>
+</div>
+<div class="note-box">All services implement interfaces (Dependency Inversion). Repositories use Generic Repository + Unit of Work pattern. Domain entities are persistence-ignorant (DDD). Controllers call service layer only — no direct repo access from controllers (Single Responsibility).</div>
+</div>
+
+<!-- 5. ERD -->
+<div class="panel" id="p-erd">
+<div class="panel-title">Entity Relationship Diagram (ERD)</div>
+<div class="panel-sub">Normalized to 3NF. Primary keys in purple, foreign keys in orange. All tables use UUID primary keys.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+
+<div class="diag-card" style="padding:10px">
+<div class="diag-label">Users / Roles</div>
+<table class="erd"><tr><th colspan="3">Users</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="attr">email</td><td>varchar(255)</td><td>UNIQUE NOT NULL</td></tr>
+<tr><td class="attr">name</td><td>varchar(100)</td><td>NOT NULL</td></tr>
+<tr><td class="attr">password_hash</td><td>varchar(500)</td><td>NOT NULL</td></tr>
+<tr><td class="erd-fk attr">role_id</td><td>uuid FK</td><td>→ Roles.id</td></tr>
+<tr><td class="attr">created_at</td><td>timestamptz</td><td>DEFAULT now()</td></tr>
+<tr><td class="attr">is_active</td><td>boolean</td><td>DEFAULT true</td></tr>
+</table>
+<table class="erd" style="margin-top:8px"><tr><th colspan="2">Roles</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td></tr>
+<tr><td class="attr">name</td><td>Student|Instructor|Admin</td></tr>
+</table>
+</div>
+
+<div class="diag-card" style="padding:10px">
+<div class="diag-label">Courses / Enrollments</div>
+<table class="erd"><tr><th colspan="3">Courses</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="attr">title</td><td>varchar(200)</td><td>NOT NULL</td></tr>
+<tr><td class="attr">description</td><td>text</td><td></td></tr>
+<tr><td class="attr">status</td><td>draft|published|archived</td><td></td></tr>
+<tr><td class="attr">level</td><td>beginner|intermediate|advanced</td><td></td></tr>
+<tr><td class="erd-fk attr">instructor_id</td><td>uuid FK</td><td>→ Users.id</td></tr>
+<tr><td class="attr">created_at</td><td>timestamptz</td><td></td></tr>
+</table>
+<table class="erd" style="margin-top:8px"><tr><th colspan="3">Enrollments</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="erd-fk attr">student_id</td><td>uuid FK</td><td>→ Users.id</td></tr>
+<tr><td class="erd-fk attr">course_id</td><td>uuid FK</td><td>→ Courses.id</td></tr>
+<tr><td class="attr">status</td><td>pending|active|completed|dropped</td><td></td></tr>
+<tr><td class="attr">enrolled_at</td><td>timestamptz</td><td></td></tr>
+<tr><td class="attr">progress_pct</td><td>decimal(5,2)</td><td>DEFAULT 0</td></tr>
+</table>
+</div>
+
+<div class="diag-card" style="padding:10px">
+<div class="diag-label">Lessons / Materials / Quizzes</div>
+<table class="erd"><tr><th colspan="3">Lessons</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="erd-fk attr">course_id</td><td>uuid FK</td><td>→ Courses.id</td></tr>
+<tr><td class="attr">title</td><td>varchar(200)</td><td></td></tr>
+<tr><td class="attr">order_index</td><td>int</td><td></td></tr>
+<tr><td class="attr">type</td><td>video|text|interactive</td><td></td></tr>
+<tr><td class="attr">is_published</td><td>boolean</td><td></td></tr>
+</table>
+<table class="erd" style="margin-top:8px"><tr><th colspan="3">LessonMaterials</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="erd-fk attr">lesson_id</td><td>uuid FK</td><td>→ Lessons.id</td></tr>
+<tr><td class="attr">url</td><td>text</td><td>NOT NULL</td></tr>
+<tr><td class="attr">media_type</td><td>varchar(50)</td><td></td></tr>
+<tr><td class="attr">duration_sec</td><td>int</td><td></td></tr>
+</table>
+<table class="erd" style="margin-top:8px"><tr><th colspan="3">Quizzes</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="erd-fk attr">course_id</td><td>uuid FK</td><td>→ Courses.id</td></tr>
+<tr><td class="attr">title</td><td>varchar(200)</td><td></td></tr>
+<tr><td class="attr">pass_mark</td><td>decimal(5,2)</td><td></td></tr>
+<tr><td class="attr">time_limit_min</td><td>int</td><td></td></tr>
+<tr><td class="attr">is_ai_generated</td><td>boolean</td><td>DEFAULT false</td></tr>
+</table>
+</div>
+
+<div class="diag-card" style="padding:10px">
+<div class="diag-label">Questions / Answers / Attempts</div>
+<table class="erd"><tr><th colspan="3">Questions</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="erd-fk attr">quiz_id</td><td>uuid FK</td><td>→ Quizzes.id</td></tr>
+<tr><td class="attr">body</td><td>text</td><td>NOT NULL</td></tr>
+<tr><td class="attr">type</td><td>mcq|true_false|short</td><td></td></tr>
+<tr><td class="attr">points</td><td>int</td><td>DEFAULT 1</td></tr>
+</table>
+<table class="erd" style="margin-top:8px"><tr><th colspan="3">Answers</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="erd-fk attr">question_id</td><td>uuid FK</td><td>→ Questions.id</td></tr>
+<tr><td class="attr">body</td><td>text</td><td></td></tr>
+<tr><td class="attr">is_correct</td><td>boolean</td><td></td></tr>
+</table>
+<table class="erd" style="margin-top:8px"><tr><th colspan="3">QuizAttempts</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="erd-fk attr">quiz_id</td><td>uuid FK</td><td>→ Quizzes.id</td></tr>
+<tr><td class="erd-fk attr">student_id</td><td>uuid FK</td><td>→ Users.id</td></tr>
+<tr><td class="attr">score</td><td>decimal(5,2)</td><td></td></tr>
+<tr><td class="attr">started_at</td><td>timestamptz</td><td></td></tr>
+<tr><td class="attr">submitted_at</td><td>timestamptz</td><td></td></tr>
+<tr><td class="attr">status</td><td>started|submitted|graded</td><td></td></tr>
+</table>
+</div>
+
+<div class="diag-card" style="padding:10px">
+<div class="diag-label">AI / Conversations</div>
+<table class="erd"><tr><th colspan="3">AIConversations</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="erd-fk attr">user_id</td><td>uuid FK</td><td>→ Users.id</td></tr>
+<tr><td class="attr">context_type</td><td>tutor|quiz|study|flashcard</td><td></td></tr>
+<tr><td class="attr">status</td><td>active|completed|archived</td><td></td></tr>
+<tr><td class="attr">total_tokens</td><td>int</td><td>DEFAULT 0</td></tr>
+<tr><td class="attr">created_at</td><td>timestamptz</td><td></td></tr>
+</table>
+<table class="erd" style="margin-top:8px"><tr><th colspan="3">AIMessages</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="erd-fk attr">conversation_id</td><td>uuid FK</td><td>→ AIConversations.id</td></tr>
+<tr><td class="attr">role</td><td>user|assistant|system</td><td></td></tr>
+<tr><td class="attr">content</td><td>text</td><td>NOT NULL</td></tr>
+<tr><td class="attr">tokens_used</td><td>int</td><td></td></tr>
+<tr><td class="attr">sent_at</td><td>timestamptz</td><td></td></tr>
+</table>
+</div>
+
+<div class="diag-card" style="padding:10px">
+<div class="diag-label">Certificates / StudyPlans / Skills</div>
+<table class="erd"><tr><th colspan="3">Certificates</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="erd-fk attr">student_id</td><td>uuid FK</td><td>→ Users.id</td></tr>
+<tr><td class="erd-fk attr">course_id</td><td>uuid FK</td><td>→ Courses.id</td></tr>
+<tr><td class="attr">issued_at</td><td>timestamptz</td><td></td></tr>
+<tr><td class="attr">cert_url</td><td>text</td><td></td></tr>
+</table>
+<table class="erd" style="margin-top:8px"><tr><th colspan="3">StudyPlans</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="erd-fk attr">student_id</td><td>uuid FK</td><td>→ Users.id</td></tr>
+<tr><td class="attr">goal</td><td>text</td><td></td></tr>
+<tr><td class="attr">start_date</td><td>date</td><td></td></tr>
+<tr><td class="attr">end_date</td><td>date</td><td></td></tr>
+<tr><td class="attr">plan_json</td><td>jsonb</td><td></td></tr>
+</table>
+<table class="erd" style="margin-top:8px"><tr><th colspan="3">SkillPaths + SkillNodes</th></tr>
+<tr><td class="erd-pk attr">id</td><td>uuid PK</td><td></td></tr>
+<tr><td class="attr">name</td><td>varchar(200)</td><td></td></tr>
+<tr><td class="erd-fk attr">node.path_id</td><td>uuid FK</td><td>→ SkillPaths.id</td></tr>
+<tr><td class="attr">node.skill_name</td><td>varchar(100)</td><td></td></tr>
+<tr><td class="attr">node.order_index</td><td>int</td><td></td></tr>
+<tr><td class="attr">node.is_mastered</td><td>boolean</td><td></td></tr>
+</table>
+</div>
+
+</div>
+<div class="note-box">All relationships enforce referential integrity via FK constraints. Soft deletes preferred (is_active / status fields). plan_json in StudyPlans uses JSONB for flexible AI-generated schedule storage (PostgreSQL native). Indexes on all FK columns and email.</div>
+</div>
+
+<!-- 6. PACKAGE -->
+<div class="panel" id="p-pkg">
+<div class="panel-title">Package Diagram</div>
+<div class="panel-sub">Clean Architecture layers: API → Application → Domain → Infrastructure. Dependencies flow inward only.</div>
+<div class="diag-card">
+<svg class="diag" viewBox="0 0 640 500" role="img">
+<title>SKILLabUs Package Diagram</title>
+<defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<!-- API Layer -->
+<rect x="20" y="20" width="600" height="80" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="40" y="42" font-size="11" font-weight="500" fill="#534AB7">«layer» API Layer</text>
+<rect x="40" y="52" width="100" height="34" rx="5" fill="#534AB7" stroke="#3C3489" stroke-width="0.5"/><text x="90" y="74" text-anchor="middle" font-size="10" fill="#EEEDFE">Auth API</text>
+<rect x="155" y="52" width="100" height="34" rx="5" fill="#534AB7" stroke="#3C3489" stroke-width="0.5"/><text x="205" y="74" text-anchor="middle" font-size="10" fill="#EEEDFE">Course API</text>
+<rect x="270" y="52" width="90" height="34" rx="5" fill="#534AB7" stroke="#3C3489" stroke-width="0.5"/><text x="315" y="74" text-anchor="middle" font-size="10" fill="#EEEDFE">Quiz API</text>
+<rect x="375" y="52" width="80" height="34" rx="5" fill="#534AB7" stroke="#3C3489" stroke-width="0.5"/><text x="415" y="74" text-anchor="middle" font-size="10" fill="#EEEDFE">AI API</text>
+<rect x="470" y="52" width="100" height="34" rx="5" fill="#534AB7" stroke="#3C3489" stroke-width="0.5"/><text x="520" y="74" text-anchor="middle" font-size="10" fill="#EEEDFE">Analytics API</text>
+<line x1="320" y1="100" x2="320" y2="130" stroke="#534AB7" stroke-width="0.8" marker-end="url(#arr4)"/>
+<!-- Application Layer -->
+<rect x="20" y="130" width="600" height="100" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="40" y="152" font-size="11" font-weight="500" fill="#0F6E56">«layer» Application / Services</text>
+<rect x="40" y="160" width="90" height="54" rx="5" fill="#0F6E56" stroke="#085041" stroke-width="0.5"/><text x="85" y="181" text-anchor="middle" font-size="9" fill="#E1F5EE">Auth Service</text><text x="85" y="197" text-anchor="middle" font-size="8" fill="#9FE1CB">JWT, Identity</text>
+<rect x="145" y="160" width="90" height="54" rx="5" fill="#0F6E56" stroke="#085041" stroke-width="0.5"/><text x="190" y="181" text-anchor="middle" font-size="9" fill="#E1F5EE">Course Svc</text><text x="190" y="197" text-anchor="middle" font-size="8" fill="#9FE1CB">CRUD, Publish</text>
+<rect x="250" y="160" width="80" height="54" rx="5" fill="#0F6E56" stroke="#085041" stroke-width="0.5"/><text x="290" y="181" text-anchor="middle" font-size="9" fill="#E1F5EE">Quiz Svc</text><text x="290" y="197" text-anchor="middle" font-size="8" fill="#9FE1CB">Grade, Attempt</text>
+<rect x="345" y="160" width="80" height="54" rx="5" fill="#0F6E56" stroke="#085041" stroke-width="0.5"/><text x="385" y="181" text-anchor="middle" font-size="9" fill="#E1F5EE">AI / Gus Svc</text><text x="385" y="197" text-anchor="middle" font-size="8" fill="#9FE1CB">LLM, Prompts</text>
+<rect x="440" y="160" width="80" height="54" rx="5" fill="#0F6E56" stroke="#085041" stroke-width="0.5"/><text x="480" y="181" text-anchor="middle" font-size="9" fill="#E1F5EE">Progress Svc</text><text x="480" y="197" text-anchor="middle" font-size="8" fill="#9FE1CB">Track, Report</text>
+<rect x="535" y="160" width="70" height="54" rx="5" fill="#0F6E56" stroke="#085041" stroke-width="0.5"/><text x="570" y="181" text-anchor="middle" font-size="9" fill="#E1F5EE">Notif. Svc</text><text x="570" y="197" text-anchor="middle" font-size="8" fill="#9FE1CB">Email, Push</text>
+<line x1="320" y1="230" x2="320" y2="260" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#arr4)"/>
+<!-- Domain Layer -->
+<rect x="20" y="260" width="600" height="80" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+<text x="40" y="282" font-size="11" font-weight="500" fill="#854F0B">«layer» Domain (Core)</text>
+<rect x="40" y="292" width="80" height="34" rx="5" fill="#854F0B" stroke="#633806" stroke-width="0.5"/><text x="80" y="314" text-anchor="middle" font-size="9" fill="#FAEEDA">Entities</text>
+<rect x="135" y="292" width="90" height="34" rx="5" fill="#854F0B" stroke="#633806" stroke-width="0.5"/><text x="180" y="314" text-anchor="middle" font-size="9" fill="#FAEEDA">Domain Events</text>
+<rect x="240" y="292" width="100" height="34" rx="5" fill="#854F0B" stroke="#633806" stroke-width="0.5"/><text x="290" y="314" text-anchor="middle" font-size="9" fill="#FAEEDA">Value Objects</text>
+<rect x="355" y="292" width="100" height="34" rx="5" fill="#854F0B" stroke="#633806" stroke-width="0.5"/><text x="405" y="314" text-anchor="middle" font-size="9" fill="#FAEEDA">Specifications</text>
+<rect x="470" y="292" width="130" height="34" rx="5" fill="#854F0B" stroke="#633806" stroke-width="0.5"/><text x="535" y="314" text-anchor="middle" font-size="9" fill="#FAEEDA">Repo Interfaces</text>
+<line x1="320" y1="340" x2="320" y2="370" stroke="#854F0B" stroke-width="0.8" marker-end="url(#arr4)"/>
+<!-- Infrastructure Layer -->
+<rect x="20" y="370" width="600" height="110" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+<text x="40" y="392" font-size="11" font-weight="500" fill="#185FA5">«layer» Infrastructure / Persistence</text>
+<rect x="40" y="402" width="90" height="60" rx="5" fill="#185FA5" stroke="#0C447C" stroke-width="0.5"/><text x="85" y="422" text-anchor="middle" font-size="9" fill="#E6F1FB">EF Core</text><text x="85" y="436" text-anchor="middle" font-size="8" fill="#B5D4F4">AppDbContext</text><text x="85" y="450" text-anchor="middle" font-size="8" fill="#B5D4F4">Migrations</text>
+<rect x="145" y="402" width="90" height="60" rx="5" fill="#185FA5" stroke="#0C447C" stroke-width="0.5"/><text x="190" y="422" text-anchor="middle" font-size="9" fill="#E6F1FB">Repositories</text><text x="190" y="436" text-anchor="middle" font-size="8" fill="#B5D4F4">Unit of Work</text>
+<rect x="250" y="402" width="90" height="60" rx="5" fill="#185FA5" stroke="#0C447C" stroke-width="0.5"/><text x="295" y="422" text-anchor="middle" font-size="9" fill="#E6F1FB">AI Provider</text><text x="295" y="436" text-anchor="middle" font-size="8" fill="#B5D4F4">OpenAI/Ollama</text><text x="295" y="450" text-anchor="middle" font-size="8" fill="#B5D4F4">HTTP Client</text>
+<rect x="355" y="402" width="90" height="60" rx="5" fill="#185FA5" stroke="#0C447C" stroke-width="0.5"/><text x="400" y="422" text-anchor="middle" font-size="9" fill="#E6F1FB">Email Provider</text><text x="400" y="436" text-anchor="middle" font-size="8" fill="#B5D4F4">SMTP/SendGrid</text>
+<rect x="460" y="402" width="90" height="60" rx="5" fill="#185FA5" stroke="#0C447C" stroke-width="0.5"/><text x="505" y="422" text-anchor="middle" font-size="9" fill="#E6F1FB">File Storage</text><text x="505" y="436" text-anchor="middle" font-size="8" fill="#B5D4F4">S3 / Supabase</text>
+<rect x="565" y="402" width="45" height="60" rx="5" fill="#185FA5" stroke="#0C447C" stroke-width="0.5"/><text x="587" y="422" text-anchor="middle" font-size="9" fill="#E6F1FB">Cache</text><text x="587" y="436" text-anchor="middle" font-size="8" fill="#B5D4F4">Redis</text>
+</svg>
+</div>
+<div class="note-box">Dependency rule: outer layers depend on inner layers ONLY. Domain layer has zero external dependencies. Infrastructure implements Domain interfaces (Dependency Inversion). API layer only calls Application services via injected interfaces.</div>
+</div>
+
+<!-- 7. SEQUENCE -->
+<div class="panel" id="p-seq">
+<div class="panel-title">Sequence Diagrams</div>
+<div class="panel-sub">Select a flow to view its sequence diagram.</div>
+<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+<button class="tag" style="cursor:pointer;border:none" onclick="showSeq('login')">Student Login</button>
+<button class="tag" style="cursor:pointer;border:none" onclick="showSeq('enroll')">Course Enrollment</button>
+<button class="tag" style="cursor:pointer;border:none" onclick="showSeq('chat')">AI Chat</button>
+<button class="tag" style="cursor:pointer;border:none" onclick="showSeq('aiquiz')">AI Quiz Gen</button>
+<button class="tag" style="cursor:pointer;border:none" onclick="showSeq('study')">Study Plan</button>
+</div>
+
+<div id="seq-login" class="seq-pane">
+<div class="diag-card"><div class="diag-label">SD-01: Student Login</div>
+<svg class="diag" viewBox="0 0 640 320" role="img"><title>Login Sequence Diagram</title>
+<defs><marker id="s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<!-- Lifelines -->
+<rect x="30" y="10" width="80" height="28" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/>
+<text x="70" y="28" text-anchor="middle" font-size="10" font-weight="500" fill="#085041">Student</text>
+<line x1="70" y1="38" x2="70" y2="305" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="140" y="10" width="80" height="28" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/>
+<text x="180" y="28" text-anchor="middle" font-size="10" font-weight="500" fill="#085041">Frontend</text>
+<line x1="180" y1="38" x2="180" y2="305" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="260" y="10" width="80" height="28" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/>
+<text x="300" y="28" text-anchor="middle" font-size="10" font-weight="500" fill="#3C3489">Auth API</text>
+<line x1="300" y1="38" x2="300" y2="305" stroke="#534AB7" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="380" y="10" width="90" height="28" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="0.7"/>
+<text x="425" y="28" text-anchor="middle" font-size="10" font-weight="500" fill="#4A1B0C">Auth Service</text>
+<line x1="425" y1="38" x2="425" y2="305" stroke="#993C1D" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="490" y="10" width="80" height="28" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/>
+<text x="530" y="28" text-anchor="middle" font-size="10" font-weight="500" fill="#042C53">Database</text>
+<line x1="530" y1="38" x2="530" y2="305" stroke="#185FA5" stroke-width="0.5" stroke-dasharray="4 3"/>
+<!-- Messages -->
+<line x1="70" y1="65" x2="175" y2="65" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#s1)"/>
+<text x="120" y="59" text-anchor="middle" font-size="9" fill="#0F6E56">1: submit(email, password)</text>
+<line x1="180" y1="85" x2="295" y2="85" stroke="#534AB7" stroke-width="0.8" marker-end="url(#s1)"/>
+<text x="237" y="79" text-anchor="middle" font-size="9" fill="#534AB7">2: POST /api/auth/login</text>
+<line x1="300" y1="105" x2="420" y2="105" stroke="#993C1D" stroke-width="0.8" marker-end="url(#s1)"/>
+<text x="358" y="99" text-anchor="middle" font-size="9" fill="#993C1D">3: ValidateCredentials(dto)</text>
+<line x1="425" y1="125" x2="525" y2="125" stroke="#185FA5" stroke-width="0.8" marker-end="url(#s1)"/>
+<text x="475" y="119" text-anchor="middle" font-size="9" fill="#185FA5">4: FindByEmail(email)</text>
+<line x1="530" y1="145" x2="430" y2="145" stroke="#185FA5" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s1)"/>
+<text x="480" y="139" text-anchor="middle" font-size="9" fill="#185FA5">5: User record</text>
+<line x1="425" y1="165" x2="425" y2="185" stroke="#993C1D" stroke-width="0.7"/>
+<text x="440" y="178" font-size="9" fill="#993C1D">6: VerifyHash(pw)</text>
+<line x1="425" y1="185" x2="425" y2="205" stroke="#993C1D" stroke-width="0.7"/>
+<text x="440" y="198" font-size="9" fill="#993C1D">7: GenerateJWT(user)</text>
+<line x1="425" y1="210" x2="305" y2="210" stroke="#993C1D" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s1)"/>
+<text x="363" y="204" text-anchor="middle" font-size="9" fill="#993C1D">8: {token, refreshToken}</text>
+<line x1="300" y1="230" x2="185" y2="230" stroke="#534AB7" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s1)"/>
+<text x="242" y="224" text-anchor="middle" font-size="9" fill="#534AB7">9: 200 OK + TokenDto</text>
+<line x1="180" y1="250" x2="75" y2="250" stroke="#0F6E56" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s1)"/>
+<text x="127" y="244" text-anchor="middle" font-size="9" fill="#0F6E56">10: Store token, navigate</text>
+<!-- Alt box -->
+<rect x="370" y="155" width="170" height="60" rx="4" fill="none" stroke="#993C1D" stroke-width="0.5" stroke-dasharray="3 2"/>
+<text x="375" y="169" font-size="9" fill="#993C1D">alt [invalid credentials]</text>
+<text x="375" y="200" font-size="8" fill="#993C1D">→ throw 401 Unauthorized</text>
+</svg></div></div>
+
+<div id="seq-enroll" class="seq-pane" style="display:none">
+<div class="diag-card"><div class="diag-label">SD-02: Course Enrollment</div>
+<svg class="diag" viewBox="0 0 640 280" role="img"><title>Course Enrollment Sequence Diagram</title>
+<defs><marker id="s2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="20" y="10" width="70" height="28" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="55" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#085041">Student</text>
+<line x1="55" y1="38" x2="55" y2="265" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="110" y="10" width="80" height="28" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="150" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#085041">Frontend</text>
+<line x1="150" y1="38" x2="150" y2="265" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="210" y="10" width="90" height="28" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/><text x="255" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#3C3489">Course API</text>
+<line x1="255" y1="38" x2="255" y2="265" stroke="#534AB7" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="320" y="10" width="100" height="28" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="370" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#085041">Enroll. Service</text>
+<line x1="370" y1="38" x2="370" y2="265" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="440" y="10" width="80" height="28" rx="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/><text x="480" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#633806">Progress Svc</text>
+<line x1="480" y1="38" x2="480" y2="265" stroke="#854F0B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="540" y="10" width="80" height="28" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/><text x="580" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#042C53">DB</text>
+<line x1="580" y1="38" x2="580" y2="265" stroke="#185FA5" stroke-width="0.5" stroke-dasharray="4 3"/>
+<line x1="55" y1="60" x2="145" y2="60" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#s2)"/><text x="98" y="54" text-anchor="middle" font-size="9" fill="#0F6E56">1: click Enroll(courseId)</text>
+<line x1="150" y1="80" x2="250" y2="80" stroke="#534AB7" stroke-width="0.8" marker-end="url(#s2)"/><text x="198" y="74" text-anchor="middle" font-size="9" fill="#534AB7">2: POST /courses/{id}/enroll [JWT]</text>
+<line x1="255" y1="100" x2="365" y2="100" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#s2)"/><text x="308" y="94" text-anchor="middle" font-size="9" fill="#0F6E56">3: EnrollStudent(studentId, courseId)</text>
+<line x1="370" y1="120" x2="575" y2="120" stroke="#185FA5" stroke-width="0.8" marker-end="url(#s2)"/><text x="470" y="114" text-anchor="middle" font-size="9" fill="#185FA5">4: CheckExistingEnrollment()</text>
+<line x1="580" y1="140" x2="375" y2="140" stroke="#185FA5" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s2)"/><text x="477" y="134" text-anchor="middle" font-size="9" fill="#185FA5">5: null (not enrolled)</text>
+<line x1="370" y1="158" x2="575" y2="158" stroke="#185FA5" stroke-width="0.8" marker-end="url(#s2)"/><text x="470" y="152" text-anchor="middle" font-size="9" fill="#185FA5">6: CreateEnrollment(entity)</text>
+<line x1="370" y1="178" x2="475" y2="178" stroke="#854F0B" stroke-width="0.8" marker-end="url(#s2)"/><text x="420" y="172" text-anchor="middle" font-size="9" fill="#854F0B">7: InitProgress(enrollment)</text>
+<line x1="480" y1="198" x2="575" y2="198" stroke="#854F0B" stroke-width="0.8" marker-end="url(#s2)"/><text x="525" y="192" text-anchor="middle" font-size="9" fill="#854F0B">8: SaveProgress()</text>
+<line x1="370" y1="218" x2="260" y2="218" stroke="#0F6E56" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s2)"/><text x="313" y="212" text-anchor="middle" font-size="9" fill="#0F6E56">9: EnrollmentDto</text>
+<line x1="255" y1="238" x2="155" y2="238" stroke="#534AB7" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s2)"/><text x="203" y="232" text-anchor="middle" font-size="9" fill="#534AB7">10: 201 Created</text>
+<line x1="150" y1="255" x2="60" y2="255" stroke="#0F6E56" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s2)"/><text x="103" y="249" text-anchor="middle" font-size="9" fill="#0F6E56">11: Navigate to course</text>
+</svg></div></div>
+
+<div id="seq-chat" class="seq-pane" style="display:none">
+<div class="diag-card"><div class="diag-label">SD-03: AI Tutor Conversation (Chat with Gus)</div>
+<svg class="diag" viewBox="0 0 640 300" role="img"><title>AI Chat Sequence Diagram</title>
+<defs><marker id="s3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="10" y="10" width="60" height="28" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="40" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#085041">Student</text>
+<line x1="40" y1="38" x2="40" y2="285" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="90" y="10" width="80" height="28" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="130" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#085041">Frontend</text>
+<line x1="130" y1="38" x2="130" y2="285" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="190" y="10" width="80" height="28" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/><text x="230" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#3C3489">AI API</text>
+<line x1="230" y1="38" x2="230" y2="285" stroke="#534AB7" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="290" y="10" width="90" height="28" rx="5" fill="#FBEAF0" stroke="#993556" stroke-width="0.7"/><text x="335" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#4B1528">Gus AI Svc</text>
+<line x1="335" y1="38" x2="335" y2="285" stroke="#993556" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="400" y="10" width="90" height="28" rx="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/><text x="445" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#633806">Prompt Mgr</text>
+<line x1="445" y1="38" x2="445" y2="285" stroke="#854F0B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="510" y="10" width="110" height="28" rx="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/><text x="565" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#633806">LLM (OpenAI)</text>
+<line x1="565" y1="38" x2="565" y2="285" stroke="#854F0B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<line x1="40" y1="62" x2="125" y2="62" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#s3)"/><text x="82" y="56" text-anchor="middle" font-size="9" fill="#0F6E56">1: sendMessage(text)</text>
+<line x1="130" y1="80" x2="225" y2="80" stroke="#534AB7" stroke-width="0.8" marker-end="url(#s3)"/><text x="177" y="74" text-anchor="middle" font-size="9" fill="#534AB7">2: POST /ai/chat {convoId, msg}</text>
+<line x1="230" y1="100" x2="330" y2="100" stroke="#993556" stroke-width="0.8" marker-end="url(#s3)"/><text x="278" y="94" text-anchor="middle" font-size="9" fill="#993556">3: Chat(convoId, message)</text>
+<line x1="335" y1="118" x2="440" y2="118" stroke="#854F0B" stroke-width="0.8" marker-end="url(#s3)"/><text x="387" y="112" text-anchor="middle" font-size="9" fill="#854F0B">4: BuildPrompt(history, ctx)</text>
+<line x1="445" y1="138" x2="340" y2="138" stroke="#854F0B" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s3)"/><text x="392" y="132" text-anchor="middle" font-size="9" fill="#854F0B">5: systemPrompt + history</text>
+<line x1="335" y1="158" x2="560" y2="158" stroke="#854F0B" stroke-width="0.8" marker-end="url(#s3)"/><text x="447" y="152" text-anchor="middle" font-size="9" fill="#854F0B">6: chat.completions.create(msgs)</text>
+<rect x="490" y="168" width="100" height="25" rx="3" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="540" y="185" text-anchor="middle" font-size="9" fill="#633806">7: processing...</text>
+<line x1="560" y1="193" x2="340" y2="193" stroke="#854F0B" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s3)"/><text x="450" y="187" text-anchor="middle" font-size="9" fill="#854F0B">8: AIResponse {content, tokens}</text>
+<line x1="335" y1="213" x2="335" y2="233" stroke="#993556" stroke-width="0.7"/>
+<text x="350" y="226" font-size="9" fill="#993556">9: SaveMessage(role:assistant)</text>
+<line x1="335" y1="233" x2="235" y2="233" stroke="#993556" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s3)"/><text x="283" y="227" text-anchor="middle" font-size="9" fill="#993556">10: AIMessageDto</text>
+<line x1="230" y1="252" x2="135" y2="252" stroke="#534AB7" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s3)"/><text x="181" y="246" text-anchor="middle" font-size="9" fill="#534AB7">11: 200 {message, usage}</text>
+<line x1="130" y1="270" x2="45" y2="270" stroke="#0F6E56" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s3)"/><text x="87" y="264" text-anchor="middle" font-size="9" fill="#0F6E56">12: render AI response</text>
+</svg></div></div>
+
+<div id="seq-aiquiz" class="seq-pane" style="display:none">
+<div class="diag-card"><div class="diag-label">SD-04: AI Quiz Generation (Instructor)</div>
+<svg class="diag" viewBox="0 0 640 280" role="img"><title>AI Quiz Generation Sequence Diagram</title>
+<defs><marker id="s4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="10" y="10" width="80" height="28" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/><text x="50" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#042C53">Instructor</text>
+<line x1="50" y1="38" x2="50" y2="265" stroke="#185FA5" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="110" y="10" width="80" height="28" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/><text x="150" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#042C53">Frontend</text>
+<line x1="150" y1="38" x2="150" y2="265" stroke="#185FA5" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="210" y="10" width="80" height="28" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/><text x="250" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#3C3489">AI API</text>
+<line x1="250" y1="38" x2="250" y2="265" stroke="#534AB7" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="310" y="10" width="80" height="28" rx="5" fill="#FBEAF0" stroke="#993556" stroke-width="0.7"/><text x="350" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#4B1528">Gus AI Svc</text>
+<line x1="350" y1="38" x2="350" y2="265" stroke="#993556" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="410" y="10" width="80" height="28" rx="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/><text x="450" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#633806">LLM</text>
+<line x1="450" y1="38" x2="450" y2="265" stroke="#854F0B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="510" y="10" width="110" height="28" rx="5" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.7"/><text x="565" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#173404">Quiz Generator</text>
+<line x1="565" y1="38" x2="565" y2="265" stroke="#3B6D11" stroke-width="0.5" stroke-dasharray="4 3"/>
+<line x1="50" y1="60" x2="145" y2="60" stroke="#185FA5" stroke-width="0.8" marker-end="url(#s4)"/><text x="97" y="54" text-anchor="middle" font-size="9" fill="#185FA5">1: GenerateQuiz(topic, n, level)</text>
+<line x1="150" y1="80" x2="245" y2="80" stroke="#534AB7" stroke-width="0.8" marker-end="url(#s4)"/><text x="197" y="74" text-anchor="middle" font-size="9" fill="#534AB7">2: POST /ai/quiz/generate</text>
+<line x1="250" y1="100" x2="345" y2="100" stroke="#993556" stroke-width="0.8" marker-end="url(#s4)"/><text x="297" y="94" text-anchor="middle" font-size="9" fill="#993556">3: GenerateQuiz(dto)</text>
+<line x1="350" y1="118" x2="445" y2="118" stroke="#854F0B" stroke-width="0.8" marker-end="url(#s4)"/><text x="397" y="112" text-anchor="middle" font-size="9" fill="#854F0B">4: BuildQuizPrompt(topic, n)</text>
+<line x1="450" y1="138" x2="560" y2="138" stroke="#854F0B" stroke-width="0.8" marker-end="url(#s4)"/><text x="504" y="132" text-anchor="middle" font-size="9" fill="#854F0B">5: complete(JSON schema)</text>
+<line x1="565" y1="158" x2="355" y2="158" stroke="#3B6D11" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s4)"/><text x="460" y="152" text-anchor="middle" font-size="9" fill="#3B6D11">6: raw JSON questions[]</text>
+<line x1="350" y1="178" x2="560" y2="178" stroke="#3B6D11" stroke-width="0.8" marker-end="url(#s4)"/><text x="455" y="172" text-anchor="middle" font-size="9" fill="#3B6D11">7: ParseAndSave(questions)</text>
+<line x1="565" y1="198" x2="355" y2="198" stroke="#3B6D11" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s4)"/><text x="460" y="192" text-anchor="middle" font-size="9" fill="#3B6D11">8: QuizDto (saved)</text>
+<line x1="350" y1="218" x2="255" y2="218" stroke="#993556" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s4)"/><text x="301" y="212" text-anchor="middle" font-size="9" fill="#993556">9: QuizDto</text>
+<line x1="250" y1="238" x2="155" y2="238" stroke="#534AB7" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s4)"/><text x="201" y="232" text-anchor="middle" font-size="9" fill="#534AB7">10: 201 Created + QuizDto</text>
+<line x1="150" y1="255" x2="55" y2="255" stroke="#185FA5" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s4)"/><text x="101" y="249" text-anchor="middle" font-size="9" fill="#185FA5">11: Show quiz preview</text>
+</svg></div></div>
+
+<div id="seq-study" class="seq-pane" style="display:none">
+<div class="diag-card"><div class="diag-label">SD-05: Study Plan Generation</div>
+<svg class="diag" viewBox="0 0 640 260" role="img"><title>Study Plan Generation Sequence Diagram</title>
+<defs><marker id="s5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="10" y="10" width="70" height="28" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/><text x="45" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#085041">Student</text>
+<line x1="45" y1="38" x2="45" y2="245" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="100" y="10" width="90" height="28" rx="5" fill="#FBEAF0" stroke="#993556" stroke-width="0.7"/><text x="145" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#4B1528">Gus AI Svc</text>
+<line x1="145" y1="38" x2="145" y2="245" stroke="#993556" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="210" y="10" width="90" height="28" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/><text x="255" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#042C53">Progress Svc</text>
+<line x1="255" y1="38" x2="255" y2="245" stroke="#185FA5" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="320" y="10" width="90" height="28" rx="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/><text x="365" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#633806">Study Planner</text>
+<line x1="365" y1="38" x2="365" y2="245" stroke="#854F0B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="430" y="10" width="80" height="28" rx="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/><text x="470" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#633806">LLM</text>
+<line x1="470" y1="38" x2="470" y2="245" stroke="#854F0B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<rect x="530" y="10" width="90" height="28" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/><text x="575" y="28" text-anchor="middle" font-size="9" font-weight="500" fill="#042C53">DB</text>
+<line x1="575" y1="38" x2="575" y2="245" stroke="#185FA5" stroke-width="0.5" stroke-dasharray="4 3"/>
+<line x1="45" y1="62" x2="140" y2="62" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#s5)"/><text x="92" y="56" text-anchor="middle" font-size="9" fill="#0F6E56">1: GeneratePlan(goal, deadline)</text>
+<line x1="145" y1="80" x2="250" y2="80" stroke="#185FA5" stroke-width="0.8" marker-end="url(#s5)"/><text x="197" y="74" text-anchor="middle" font-size="9" fill="#185FA5">2: GetStudentProfile()</text>
+<line x1="255" y1="100" x2="150" y2="100" stroke="#185FA5" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s5)"/><text x="202" y="94" text-anchor="middle" font-size="9" fill="#185FA5">3: {progress, skills, courses}</text>
+<line x1="145" y1="118" x2="360" y2="118" stroke="#854F0B" stroke-width="0.8" marker-end="url(#s5)"/><text x="252" y="112" text-anchor="middle" font-size="9" fill="#854F0B">4: PlanStudySchedule(profile, goal)</text>
+<line x1="365" y1="138" x2="465" y2="138" stroke="#854F0B" stroke-width="0.8" marker-end="url(#s5)"/><text x="414" y="132" text-anchor="middle" font-size="9" fill="#854F0B">5: complete(planPrompt)</text>
+<line x1="470" y1="158" x2="370" y2="158" stroke="#854F0B" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s5)"/><text x="419" y="152" text-anchor="middle" font-size="9" fill="#854F0B">6: StudyPlan JSON</text>
+<line x1="365" y1="178" x2="570" y2="178" stroke="#185FA5" stroke-width="0.8" marker-end="url(#s5)"/><text x="467" y="172" text-anchor="middle" font-size="9" fill="#185FA5">7: SaveStudyPlan(entity)</text>
+<line x1="365" y1="198" x2="150" y2="198" stroke="#854F0B" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s5)"/><text x="258" y="192" text-anchor="middle" font-size="9" fill="#854F0B">8: StudyPlanDto</text>
+<line x1="145" y1="218" x2="50" y2="218" stroke="#993556" stroke-width="0.8" stroke-dasharray="4 2" marker-end="url(#s5)"/><text x="97" y="212" text-anchor="middle" font-size="9" fill="#993556">9: Render plan UI</text>
+</svg></div></div>
+</div>
+
+<!-- 8. ACTIVITY -->
+<div class="panel" id="p-act">
+<div class="panel-title">Activity Diagrams</div>
+<div class="panel-sub">Business process flows including decisions, parallel paths, and error handling. All 4 flows covered.</div>
+
+<style>
+.act-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.act-tab{font-size:11px;padding:5px 12px;border-radius:6px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;font-weight:500;transition:all .15s}
+.act-tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.act-pane{display:none}.act-pane.on{display:block}
+.act-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+</style>
+
+<div class="act-tabs">
+  <button class="act-tab on" onclick="showAct('reg',this)">① Registration</button>
+  <button class="act-tab" onclick="showAct('enroll',this)">② Enrollment</button>
+  <button class="act-tab" onclick="showAct('quiz',this)">③ Quiz Taking</button>
+  <button class="act-tab" onclick="showAct('chat',this)">④ AI Chat</button>
+</div>
+
+<!-- ① Registration -->
+<div class="act-pane on" id="ap-reg">
+<div class="diag-card" style="max-width:300px;margin:0 auto">
+<div class="diag-label">AD-01: Registration Flow</div>
+<svg class="diag" viewBox="0 0 260 380" role="img"><title>Registration Activity Diagram</title>
+<defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<circle cx="130" cy="20" r="10" fill="#534AB7"/>
+<line x1="130" y1="30" x2="130" y2="50" stroke="#534AB7" stroke-width="0.8" marker-end="url(#a1)"/>
+<rect x="70" y="50" width="120" height="30" rx="15" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/>
+<text x="130" y="70" text-anchor="middle" font-size="10" fill="#3C3489">Fill Registration Form</text>
+<line x1="130" y1="80" x2="130" y2="100" stroke="#534AB7" stroke-width="0.8" marker-end="url(#a1)"/>
+<polygon points="130,100 170,120 130,140 90,120" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="130" y="124" text-anchor="middle" font-size="9" fill="#633806">Valid Input?</text>
+<line x1="90" y1="120" x2="30" y2="120" stroke="#E24B4A" stroke-width="0.7" marker-end="url(#a1)"/>
+<text x="58" y="115" text-anchor="middle" font-size="9" fill="#E24B4A">No</text>
+<line x1="30" y1="120" x2="30" y2="65" stroke="#E24B4A" stroke-width="0.7"/>
+<line x1="30" y1="65" x2="70" y2="65" stroke="#E24B4A" stroke-width="0.7" marker-end="url(#a1)"/>
+<line x1="130" y1="140" x2="130" y2="160" stroke="#534AB7" stroke-width="0.8" marker-end="url(#a1)"/>
+<text x="145" y="155" font-size="9" fill="#534AB7">Yes</text>
+<rect x="70" y="160" width="120" height="30" rx="15" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/>
+<text x="130" y="180" text-anchor="middle" font-size="10" fill="#3C3489">Hash Password</text>
+<line x1="130" y1="190" x2="130" y2="210" stroke="#534AB7" stroke-width="0.8" marker-end="url(#a1)"/>
+<rect x="70" y="210" width="120" height="30" rx="15" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/>
+<text x="130" y="230" text-anchor="middle" font-size="10" fill="#3C3489">Check Email Exists</text>
+<line x1="130" y1="240" x2="130" y2="260" stroke="#534AB7" stroke-width="0.8" marker-end="url(#a1)"/>
+<polygon points="130,260 170,280 130,300 90,280" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="130" y="284" text-anchor="middle" font-size="9" fill="#633806">Unique?</text>
+<line x1="170" y1="280" x2="230" y2="280" stroke="#E24B4A" stroke-width="0.7"/>
+<text x="200" y="274" text-anchor="middle" font-size="9" fill="#E24B4A">No → 409</text>
+<line x1="130" y1="300" x2="130" y2="320" stroke="#534AB7" stroke-width="0.8" marker-end="url(#a1)"/>
+<text x="145" y="315" font-size="9" fill="#534AB7">Yes</text>
+<rect x="70" y="320" width="120" height="30" rx="15" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/>
+<text x="130" y="340" text-anchor="middle" font-size="10" fill="#085041">Save User + Send Email</text>
+<line x1="130" y1="350" x2="130" y2="362" stroke="#0F6E56" stroke-width="0.8"/>
+<circle cx="130" cy="365" r="8" fill="none" stroke="#0F6E56" stroke-width="1.5"/>
+<circle cx="130" cy="365" r="4" fill="#0F6E56"/>
+</svg>
+</div>
+</div>
+
+<!-- ② Enrollment (NEW) -->
+<div class="act-pane" id="ap-enroll">
+<div class="diag-card" style="max-width:360px;margin:0 auto">
+<div class="diag-label">AD-02: Course Enrollment Flow</div>
+<svg class="diag" viewBox="0 0 300 520" role="img"><title>Course Enrollment Activity Diagram</title>
+<defs><marker id="ae" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<!-- Start -->
+<circle cx="150" cy="22" r="10" fill="#185FA5"/>
+<line x1="150" y1="32" x2="150" y2="52" stroke="#185FA5" stroke-width="0.8" marker-end="url(#ae)"/>
+<!-- Browse catalog -->
+<rect x="80" y="52" width="140" height="30" rx="15" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/>
+<text x="150" y="72" text-anchor="middle" font-size="10" fill="#042C53">Browse Course Catalog</text>
+<line x1="150" y1="82" x2="150" y2="102" stroke="#185FA5" stroke-width="0.8" marker-end="url(#ae)"/>
+<!-- Select course -->
+<rect x="80" y="102" width="140" height="30" rx="15" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/>
+<text x="150" y="122" text-anchor="middle" font-size="10" fill="#042C53">Select Course</text>
+<line x1="150" y1="132" x2="150" y2="152" stroke="#185FA5" stroke-width="0.8" marker-end="url(#ae)"/>
+<!-- Check enrolled? -->
+<polygon points="150,152 196,175 150,198 104,175" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="150" y="179" text-anchor="middle" font-size="9" fill="#633806">Already Enrolled?</text>
+<line x1="196" y1="175" x2="265" y2="175" stroke="#0F6E56" stroke-width="0.7" marker-end="url(#ae)"/>
+<text x="232" y="169" font-size="9" fill="#0F6E56">Yes</text>
+<rect x="265" y="162" width="28" height="26" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="279" y="178" text-anchor="middle" font-size="8" fill="#085041">Go to</text>
+<text x="279" y="186" text-anchor="middle" font-size="8" fill="#085041">Course</text>
+<!-- No → check prereqs -->
+<line x1="150" y1="198" x2="150" y2="218" stroke="#185FA5" stroke-width="0.8" marker-end="url(#ae)"/>
+<text x="158" y="212" font-size="9" fill="#185FA5">No</text>
+<polygon points="150,218 196,241 150,264 104,241" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="150" y="245" text-anchor="middle" font-size="9" fill="#633806">Prerequisites Met?</text>
+<line x1="104" y1="241" x2="20" y2="241" stroke="#E24B4A" stroke-width="0.7" marker-end="url(#ae)"/>
+<text x="60" y="235" font-size="9" fill="#E24B4A">No</text>
+<rect x="5" y="228" width="14" height="26" rx="4" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="12" y="244" text-anchor="middle" font-size="7" fill="#993C1D">Err</text>
+<!-- Yes → check capacity -->
+<line x1="150" y1="264" x2="150" y2="284" stroke="#185FA5" stroke-width="0.8" marker-end="url(#ae)"/>
+<text x="158" y="278" font-size="9" fill="#185FA5">Yes</text>
+<polygon points="150,284 196,307 150,330 104,307" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="150" y="311" text-anchor="middle" font-size="9" fill="#633806">Seats Available?</text>
+<line x1="104" y1="307" x2="20" y2="307" stroke="#E24B4A" stroke-width="0.7" marker-end="url(#ae)"/>
+<text x="60" y="301" font-size="9" fill="#E24B4A">No</text>
+<rect x="3" y="294" width="16" height="26" rx="4" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="11" y="310" text-anchor="middle" font-size="7" fill="#993C1D">Wait</text>
+<!-- Yes → create enrollment -->
+<line x1="150" y1="330" x2="150" y2="350" stroke="#185FA5" stroke-width="0.8" marker-end="url(#ae)"/>
+<text x="158" y="344" font-size="9" fill="#185FA5">Yes</text>
+<rect x="75" y="350" width="150" height="30" rx="15" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/>
+<text x="150" y="370" text-anchor="middle" font-size="10" fill="#042C53">Create Enrollment Record</text>
+<line x1="150" y1="380" x2="150" y2="400" stroke="#185FA5" stroke-width="0.8" marker-end="url(#ae)"/>
+<!-- Init progress -->
+<rect x="75" y="400" width="150" height="30" rx="15" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/>
+<text x="150" y="420" text-anchor="middle" font-size="10" fill="#042C53">Init Progress Tracker 0%</text>
+<line x1="150" y1="430" x2="150" y2="450" stroke="#185FA5" stroke-width="0.8" marker-end="url(#ae)"/>
+<!-- Send email -->
+<rect x="75" y="450" width="150" height="30" rx="15" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/>
+<text x="150" y="470" text-anchor="middle" font-size="10" fill="#085041">Send Welcome Email</text>
+<line x1="150" y1="480" x2="150" y2="498" stroke="#0F6E56" stroke-width="0.8"/>
+<!-- End -->
+<circle cx="150" cy="501" r="8" fill="none" stroke="#0F6E56" stroke-width="1.5"/>
+<circle cx="150" cy="501" r="4" fill="#0F6E56"/>
+</svg>
+</div>
+<div class="note-box">Guards checked in order: Already Enrolled → Prerequisites → Capacity. Each failed guard presents a specific UI response (redirect, error message, or waitlist) rather than a generic failure. All enrollment state changes fire domain events consumed by the notification and analytics services.</div>
+</div>
+
+<!-- ③ Quiz Taking -->
+<div class="act-pane" id="ap-quiz">
+<div class="diag-card" style="max-width:300px;margin:0 auto">
+<div class="diag-label">AD-03: Quiz Taking Flow</div>
+<svg class="diag" viewBox="0 0 260 400" role="img"><title>Quiz Taking Activity Diagram</title>
+<defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<circle cx="130" cy="20" r="10" fill="#854F0B"/>
+<line x1="130" y1="30" x2="130" y2="50" stroke="#854F0B" stroke-width="0.8" marker-end="url(#a2)"/>
+<rect x="70" y="50" width="120" height="30" rx="15" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="130" y="70" text-anchor="middle" font-size="10" fill="#633806">Load Quiz + Timer</text>
+<line x1="130" y1="80" x2="130" y2="100" stroke="#854F0B" stroke-width="0.8" marker-end="url(#a2)"/>
+<rect x="60" y="100" width="140" height="30" rx="15" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="130" y="120" text-anchor="middle" font-size="10" fill="#633806">Display Question N/total</text>
+<line x1="130" y1="130" x2="130" y2="150" stroke="#854F0B" stroke-width="0.8" marker-end="url(#a2)"/>
+<rect x="70" y="150" width="120" height="30" rx="15" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="130" y="170" text-anchor="middle" font-size="10" fill="#633806">Student Answers</text>
+<line x1="130" y1="180" x2="130" y2="200" stroke="#854F0B" stroke-width="0.8" marker-end="url(#a2)"/>
+<polygon points="130,200 170,220 130,240 90,220" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/>
+<text x="130" y="224" text-anchor="middle" font-size="9" fill="#3C3489">More Questions?</text>
+<line x1="170" y1="220" x2="220" y2="220" stroke="#534AB7" stroke-width="0.7"/>
+<line x1="220" y1="220" x2="220" y2="130" stroke="#534AB7" stroke-width="0.7"/>
+<line x1="220" y1="130" x2="200" y2="130" stroke="#534AB7" stroke-width="0.7" marker-end="url(#a2)"/>
+<text x="228" y="175" font-size="9" fill="#534AB7">Yes</text>
+<line x1="130" y1="240" x2="130" y2="260" stroke="#854F0B" stroke-width="0.8" marker-end="url(#a2)"/>
+<text x="145" y="255" font-size="9" fill="#854F0B">No</text>
+<polygon points="130,260 170,280 130,300 90,280" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/>
+<text x="130" y="284" text-anchor="middle" font-size="9" fill="#3C3489">Time Expired?</text>
+<line x1="90" y1="280" x2="40" y2="280" stroke="#E24B4A" stroke-width="0.7"/>
+<line x1="40" y1="280" x2="40" y2="320" stroke="#E24B4A" stroke-width="0.7" marker-end="url(#a2)"/>
+<text x="60" y="274" font-size="9" fill="#E24B4A">Yes→auto submit</text>
+<line x1="130" y1="300" x2="130" y2="320" stroke="#854F0B" stroke-width="0.8" marker-end="url(#a2)"/>
+<rect x="60" y="320" width="140" height="30" rx="15" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.7"/>
+<text x="130" y="340" text-anchor="middle" font-size="10" fill="#173404">Grade + Save Attempt</text>
+<line x1="130" y1="350" x2="130" y2="370" stroke="#3B6D11" stroke-width="0.8" marker-end="url(#a2)"/>
+<rect x="60" y="370" width="140" height="25" rx="12" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.7"/>
+<text x="130" y="387" text-anchor="middle" font-size="10" fill="#173404">Show Results + Certificate?</text>
+</svg>
+</div>
+</div>
+
+<!-- ④ AI Chat (NEW) -->
+<div class="act-pane" id="ap-chat">
+<div class="diag-card" style="max-width:400px;margin:0 auto">
+<div class="diag-label">AD-04: AI Chat with Gus Flow</div>
+<svg class="diag" viewBox="0 0 340 580" role="img"><title>AI Chat Activity Diagram</title>
+<defs><marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<!-- Start -->
+<circle cx="170" cy="22" r="10" fill="#993556"/>
+<line x1="170" y1="32" x2="170" y2="52" stroke="#993556" stroke-width="0.8" marker-end="url(#ac)"/>
+<!-- Open chat -->
+<rect x="90" y="52" width="160" height="30" rx="15" fill="#FBEAF0" stroke="#993556" stroke-width="0.7"/>
+<text x="170" y="72" text-anchor="middle" font-size="10" fill="#4B1528">Open Gus Chat Panel</text>
+<line x1="170" y1="82" x2="170" y2="102" stroke="#993556" stroke-width="0.8" marker-end="url(#ac)"/>
+<!-- Enter message -->
+<rect x="90" y="102" width="160" height="30" rx="15" fill="#FBEAF0" stroke="#993556" stroke-width="0.7"/>
+<text x="170" y="122" text-anchor="middle" font-size="10" fill="#4B1528">Student Types Message</text>
+<line x1="170" y1="132" x2="170" y2="152" stroke="#993556" stroke-width="0.8" marker-end="url(#ac)"/>
+<!-- Content filter -->
+<polygon points="170,152 220,175 170,198 120,175" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="170" y="179" text-anchor="middle" font-size="9" fill="#633806">Content Safe?</text>
+<line x1="220" y1="175" x2="295" y2="175" stroke="#E24B4A" stroke-width="0.7" marker-end="url(#ac)"/>
+<text x="256" y="169" font-size="9" fill="#E24B4A">No</text>
+<rect x="295" y="162" width="36" height="26" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="313" y="175" text-anchor="middle" font-size="8" fill="#4A1B0C">Warn</text>
+<text x="313" y="184" text-anchor="middle" font-size="8" fill="#4A1B0C">User</text>
+<!-- Yes → build context -->
+<line x1="170" y1="198" x2="170" y2="218" stroke="#993556" stroke-width="0.8" marker-end="url(#ac)"/>
+<text x="178" y="212" font-size="9" fill="#993556">Yes</text>
+<rect x="85" y="218" width="170" height="30" rx="15" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.7"/>
+<text x="170" y="238" text-anchor="middle" font-size="10" fill="#4B1528">Build Context (courses + history)</text>
+<line x1="170" y1="248" x2="170" y2="268" stroke="#993556" stroke-width="0.8" marker-end="url(#ac)"/>
+<!-- Check token budget -->
+<polygon points="170,268 220,291 170,314 120,291" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="170" y="288" text-anchor="middle" font-size="9" fill="#633806">Token Budget OK?</text>
+<line x1="120" y1="291" x2="50" y2="291" stroke="#854F0B" stroke-width="0.7" marker-end="url(#ac)"/>
+<text x="83" y="285" font-size="9" fill="#854F0B">No</text>
+<rect x="10" y="279" width="38" height="24" rx="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="29" y="292" text-anchor="middle" font-size="8" fill="#633806">Summarise</text>
+<text x="29" y="300" text-anchor="middle" font-size="8" fill="#633806">History</text>
+<line x1="29" y1="303" x2="29" y2="338" stroke="#854F0B" stroke-width="0.7"/>
+<line x1="29" y1="338" x2="92" y2="338" stroke="#854F0B" stroke-width="0.7" marker-end="url(#ac)"/>
+<!-- Yes → select prompt template -->
+<line x1="170" y1="314" x2="170" y2="334" stroke="#993556" stroke-width="0.8" marker-end="url(#ac)"/>
+<text x="178" y="328" font-size="9" fill="#993556">Yes</text>
+<rect x="85" y="334" width="170" height="30" rx="15" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.7"/>
+<text x="170" y="354" text-anchor="middle" font-size="10" fill="#4B1528">Select Prompt Template</text>
+<line x1="170" y1="364" x2="170" y2="384" stroke="#993556" stroke-width="0.8" marker-end="url(#ac)"/>
+<!-- Call LLM -->
+<rect x="85" y="384" width="170" height="30" rx="15" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.7"/>
+<text x="170" y="404" text-anchor="middle" font-size="10" fill="#4B1528">Call LLM (stream response)</text>
+<line x1="170" y1="414" x2="170" y2="434" stroke="#993556" stroke-width="0.8" marker-end="url(#ac)"/>
+<!-- LLM timeout check -->
+<polygon points="170,434 220,457 170,480 120,457" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="170" y="454" text-anchor="middle" font-size="9" fill="#633806">Timeout / Error?</text>
+<line x1="220" y1="457" x2="295" y2="457" stroke="#E24B4A" stroke-width="0.7" marker-end="url(#ac)"/>
+<text x="255" y="451" font-size="9" fill="#E24B4A">Yes</text>
+<rect x="295" y="444" width="36" height="26" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="313" y="457" text-anchor="middle" font-size="8" fill="#4A1B0C">Fallback</text>
+<text x="313" y="465" text-anchor="middle" font-size="8" fill="#4A1B0C">Msg</text>
+<!-- No → stream to UI -->
+<line x1="170" y1="480" x2="170" y2="500" stroke="#993556" stroke-width="0.8" marker-end="url(#ac)"/>
+<text x="178" y="494" font-size="9" fill="#993556">No</text>
+<rect x="85" y="500" width="170" height="30" rx="15" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/>
+<text x="170" y="520" text-anchor="middle" font-size="10" fill="#085041">Stream Response to UI + Save Log</text>
+<line x1="170" y1="530" x2="170" y2="548" stroke="#0F6E56" stroke-width="0.8"/>
+<!-- End -->
+<circle cx="170" cy="551" r="8" fill="none" stroke="#0F6E56" stroke-width="1.5"/>
+<circle cx="170" cy="551" r="4" fill="#0F6E56"/>
+<!-- Return loop arrow -->
+<line x1="255" y1="515" x2="310" y2="515" stroke="#534AB7" stroke-width="0.6" stroke-dasharray="3 2"/>
+<line x1="310" y1="515" x2="310" y2="112" stroke="#534AB7" stroke-width="0.6" stroke-dasharray="3 2"/>
+<line x1="310" y1="112" x2="250" y2="112" stroke="#534AB7" stroke-width="0.6" stroke-dasharray="3 2" marker-end="url(#ac)"/>
+<text x="315" y="320" font-size="8" fill="#534AB7" transform="rotate(90,315,320)">Continue chat</text>
+</svg>
+</div>
+<div class="note-box">Content filter runs before any LLM call. Token budget is checked after context assembly — if exceeded, Conversation Manager summarises the oldest turns before proceeding. The dashed loop arrow represents the student continuing the conversation with a follow-up message. All paths (including errors and content blocks) persist a log entry for audit and cost tracking.</div>
+</div>
+
+<script>
+function showAct(id, btn) {
+  document.querySelectorAll('.act-pane').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.act-tab').forEach(t => t.classList.remove('on'));
+  document.getElementById('ap-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
+</div>
+
+<!-- 9. STATE -->
+<div class="panel" id="p-state">
+<div class="panel-title">State Machine Diagrams</div>
+<div class="panel-sub">Lifecycle states for Course, Enrollment, Quiz Attempt, and AI Conversation.</div>
+<div class="diag-card">
+<svg class="diag" viewBox="0 0 640 480" role="img">
+<title>SKILLabUs State Machine Diagrams</title>
+<defs><marker id="st" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<!-- Course States -->
+<text x="20" y="25" font-size="11" font-weight="500" fill="#534AB7">Course States</text>
+<circle cx="40" cy="55" r="7" fill="#534AB7"/>
+<line x1="47" y1="55" x2="88" y2="55" stroke="#534AB7" stroke-width="0.8" marker-end="url(#st)"/>
+<rect x="90" y="42" width="70" height="26" rx="13" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/>
+<text x="125" y="59" text-anchor="middle" font-size="10" fill="#3C3489">Draft</text>
+<line x1="160" y1="55" x2="198" y2="55" stroke="#534AB7" stroke-width="0.8" marker-end="url(#st)"/>
+<text x="179" y="48" text-anchor="middle" font-size="8" fill="#534AB7">publish()</text>
+<rect x="200" y="42" width="80" height="26" rx="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/>
+<text x="240" y="59" text-anchor="middle" font-size="10" fill="#085041">Published</text>
+<line x1="280" y1="55" x2="318" y2="55" stroke="#5F5E5A" stroke-width="0.8" marker-end="url(#st)"/>
+<text x="299" y="48" text-anchor="middle" font-size="8" fill="#5F5E5A">archive()</text>
+<rect x="320" y="42" width="80" height="26" rx="13" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/>
+<text x="360" y="59" text-anchor="middle" font-size="10" fill="#444441">Archived</text>
+<line x1="240" y1="42" x2="125" y2="42" stroke="#534AB7" stroke-width="0.7" stroke-dasharray="3 2" marker-end="url(#st)"/>
+<text x="182" y="36" text-anchor="middle" font-size="8" fill="#534AB7">unpublish()</text>
+
+<!-- Enrollment States -->
+<text x="20" y="110" font-size="11" font-weight="500" fill="#0F6E56">Enrollment States</text>
+<circle cx="40" cy="140" r="7" fill="#0F6E56"/>
+<line x1="47" y1="140" x2="88" y2="140" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#st)"/>
+<rect x="90" y="127" width="70" height="26" rx="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/>
+<text x="125" y="144" text-anchor="middle" font-size="10" fill="#085041">Pending</text>
+<line x1="160" y1="140" x2="198" y2="140" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#st)"/>
+<text x="179" y="133" text-anchor="middle" font-size="8" fill="#0F6E56">approve()</text>
+<rect x="200" y="127" width="70" height="26" rx="13" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.7"/>
+<text x="235" y="144" text-anchor="middle" font-size="10" fill="#085041">Active</text>
+<line x1="305" y1="140" x2="343" y2="140" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#st)"/>
+<text x="324" y="133" text-anchor="middle" font-size="8" fill="#0F6E56">finish()</text>
+<rect x="345" y="127" width="90" height="26" rx="13" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.7"/>
+<text x="390" y="144" text-anchor="middle" font-size="10" fill="#173404">Completed</text>
+<line x1="235" y1="153" x2="235" y2="173" stroke="#E24B4A" stroke-width="0.7" marker-end="url(#st)"/>
+<rect x="200" y="175" width="70" height="26" rx="13" fill="#FCEBEB" stroke="#E24B4A" stroke-width="0.7"/>
+<text x="235" y="192" text-anchor="middle" font-size="10" fill="#501313">Dropped</text>
+<text x="200" y="168" font-size="8" fill="#E24B4A">drop()</text>
+
+<!-- Quiz Attempt States -->
+<text x="20" y="230" font-size="11" font-weight="500" fill="#854F0B">Quiz Attempt States</text>
+<circle cx="40" cy="258" r="7" fill="#854F0B"/>
+<line x1="47" y1="258" x2="88" y2="258" stroke="#854F0B" stroke-width="0.8" marker-end="url(#st)"/>
+<rect x="90" y="245" width="70" height="26" rx="13" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="125" y="262" text-anchor="middle" font-size="10" fill="#633806">Started</text>
+<line x1="160" y1="258" x2="198" y2="258" stroke="#854F0B" stroke-width="0.8" marker-end="url(#st)"/>
+<text x="179" y="251" text-anchor="middle" font-size="8" fill="#854F0B">answer()</text>
+<rect x="200" y="245" width="80" height="26" rx="13" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="240" y="262" text-anchor="middle" font-size="10" fill="#633806">In Progress</text>
+<line x1="280" y1="258" x2="318" y2="258" stroke="#854F0B" stroke-width="0.8" marker-end="url(#st)"/>
+<text x="299" y="251" text-anchor="middle" font-size="8" fill="#854F0B">submit()</text>
+<rect x="320" y="245" width="80" height="26" rx="13" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.7"/>
+<text x="360" y="262" text-anchor="middle" font-size="10" fill="#633806">Submitted</text>
+<line x1="400" y1="258" x2="438" y2="258" stroke="#3B6D11" stroke-width="0.8" marker-end="url(#st)"/>
+<text x="419" y="251" text-anchor="middle" font-size="8" fill="#3B6D11">grade()</text>
+<rect x="440" y="245" width="70" height="26" rx="13" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.7"/>
+<text x="475" y="262" text-anchor="middle" font-size="10" fill="#173404">Graded</text>
+<circle cx="542" cy="258" r="8" fill="none" stroke="#3B6D11" stroke-width="1.5"/>
+<circle cx="542" cy="258" r="4" fill="#3B6D11"/>
+<line x1="510" y1="258" x2="532" y2="258" stroke="#3B6D11" stroke-width="0.8" marker-end="url(#st)"/>
+
+<!-- AI Conversation States -->
+<text x="20" y="320" font-size="11" font-weight="500" fill="#993556">AI Conversation States</text>
+<circle cx="40" cy="350" r="7" fill="#993556"/>
+<line x1="47" y1="350" x2="88" y2="350" stroke="#993556" stroke-width="0.8" marker-end="url(#st)"/>
+<rect x="90" y="337" width="70" height="26" rx="13" fill="#FBEAF0" stroke="#993556" stroke-width="0.7"/>
+<text x="125" y="354" text-anchor="middle" font-size="10" fill="#4B1528">Created</text>
+<line x1="160" y1="350" x2="198" y2="350" stroke="#993556" stroke-width="0.8" marker-end="url(#st)"/>
+<text x="179" y="343" text-anchor="middle" font-size="8" fill="#993556">send()</text>
+<rect x="200" y="337" width="70" height="26" rx="13" fill="#FBEAF0" stroke="#993556" stroke-width="0.7"/>
+<text x="235" y="354" text-anchor="middle" font-size="10" fill="#4B1528">Active</text>
+<line x1="305" y1="350" x2="335" y2="350" stroke="#993556" stroke-width="0.8" marker-end="url(#st)"/>
+<text x="319" y="343" text-anchor="middle" font-size="8" fill="#993556">llmCall()</text>
+<rect x="337" y="337" width="90" height="26" rx="13" fill="#FBEAF0" stroke="#993556" stroke-width="0.7"/>
+<text x="382" y="354" text-anchor="middle" font-size="10" fill="#4B1528">Waiting</text>
+<line x1="382" y1="363" x2="235" y2="363" stroke="#993556" stroke-width="0.7" stroke-dasharray="3 2" marker-end="url(#st)"/>
+<text x="308" y="375" text-anchor="middle" font-size="8" fill="#993556">response received</text>
+<line x1="235" y1="363" x2="235" y2="385" stroke="#993556" stroke-width="0.7" marker-end="url(#st)"/>
+<rect x="200" y="387" width="80" height="26" rx="13" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.7"/>
+<text x="240" y="404" text-anchor="middle" font-size="10" fill="#4B1528">Completed</text>
+<line x1="280" y1="400" x2="330" y2="400" stroke="#5F5E5A" stroke-width="0.7" marker-end="url(#st)"/>
+<text x="304" y="394" text-anchor="middle" font-size="8" fill="#5F5E5A">archive()</text>
+<rect x="332" y="387" width="70" height="26" rx="13" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.7"/>
+<text x="367" y="404" text-anchor="middle" font-size="10" fill="#444441">Archived</text>
+<line x1="290" y1="354" x2="290" y2="400" stroke="#5F5E5A" stroke-width="0.5" stroke-dasharray="3 2"/>
+<text x="300" y="380" font-size="8" fill="#5F5E5A">timeout→</text>
+<line x1="290" y1="400" x2="330" y2="400" stroke="#5F5E5A" stroke-width="0.6" marker-end="url(#st)"/>
+</svg>
+</div>
+<div class="note-box">Initial state = filled circle. Final state = bullseye. Dashed arrows = guard conditions or automatic transitions. All state changes are persisted to DB and may trigger domain events (e.g. Enrollment.Completed → Certificate issuance).</div>
+</div>
+
+<!-- 10. COMPONENT -->
+<div class="panel" id="p-comp">
+<div class="panel-title">Component Diagram</div>
+<div class="panel-sub">System components, their provided/required interfaces, and dependencies.</div>
+<div class="diag-card">
+<svg class="diag" viewBox="0 0 640 460" role="img">
+<title>SKILLabUs Component Diagram</title>
+<defs><marker id="c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<!-- React Frontend -->
+<rect x="20" y="20" width="150" height="80" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="95" y="42" text-anchor="middle" font-size="11" font-weight="500" fill="#085041">React Frontend</text>
+<text x="95" y="57" text-anchor="middle" font-size="9" fill="#0F6E56">Vite + TypeScript</text>
+<text x="95" y="70" text-anchor="middle" font-size="9" fill="#0F6E56">Tailwind CSS</text>
+<text x="95" y="83" text-anchor="middle" font-size="9" fill="#0F6E56">React Query / Zustand</text>
+<line x1="170" y1="60" x2="220" y2="60" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#c1)"/>
+<text x="194" y="54" text-anchor="middle" font-size="8" fill="#0F6E56">HTTP/S</text>
+
+<!-- API Gateway -->
+<rect x="222" y="20" width="140" height="80" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="292" y="42" text-anchor="middle" font-size="11" font-weight="500" fill="#3C3489">API Gateway</text>
+<text x="292" y="57" text-anchor="middle" font-size="9" fill="#534AB7">ASP.NET Core</text>
+<text x="292" y="70" text-anchor="middle" font-size="9" fill="#534AB7">Routing + Middleware</text>
+<text x="292" y="83" text-anchor="middle" font-size="9" fill="#534AB7">Rate Limiting, CORS</text>
+
+<!-- Auth Service -->
+<rect x="20" y="150" width="130" height="70" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="85" y="172" text-anchor="middle" font-size="11" font-weight="500" fill="#4A1B0C">Auth Service</text>
+<text x="85" y="187" text-anchor="middle" font-size="9" fill="#993C1D">JWT generation</text>
+<text x="85" y="200" text-anchor="middle" font-size="9" fill="#993C1D">Identity, Roles</text>
+<line x1="292" y1="100" x2="292" y2="130" stroke="#534AB7" stroke-width="0.7" marker-end="url(#c1)"/>
+<rect x="232" y="130" width="120" height="20" rx="3" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="292" y="144" text-anchor="middle" font-size="9" fill="#534AB7">IAuthService, IQuizSvc</text>
+<line x1="222" y1="185" x2="152" y2="185" stroke="#993C1D" stroke-width="0.7" marker-end="url(#c1)"/>
+<text x="187" y="179" text-anchor="middle" font-size="8" fill="#993C1D">«uses»</text>
+
+<!-- Course Service -->
+<rect x="170" y="150" width="130" height="70" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/>
+<text x="235" y="172" text-anchor="middle" font-size="11" font-weight="500" fill="#042C53">Course Service</text>
+<text x="235" y="187" text-anchor="middle" font-size="9" fill="#185FA5">CRUD, Enroll</text>
+<text x="235" y="200" text-anchor="middle" font-size="9" fill="#185FA5">Lesson mgmt</text>
+
+<!-- Quiz Service -->
+<rect x="320" y="150" width="120" height="70" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="380" y="172" text-anchor="middle" font-size="11" font-weight="500" fill="#633806">Quiz Service</text>
+<text x="380" y="187" text-anchor="middle" font-size="9" fill="#854F0B">Attempt mgmt</text>
+<text x="380" y="200" text-anchor="middle" font-size="9" fill="#854F0B">Grading engine</text>
+
+<!-- AI Service -->
+<rect x="460" y="150" width="120" height="70" rx="8" fill="#FBEAF0" stroke="#993556" stroke-width="0.8"/>
+<text x="520" y="172" text-anchor="middle" font-size="11" font-weight="500" fill="#4B1528">AI Service (Gus)</text>
+<text x="520" y="187" text-anchor="middle" font-size="9" fill="#993556">Chat, Quiz gen</text>
+<text x="520" y="200" text-anchor="middle" font-size="9" fill="#993556">Flashcard, Plan</text>
+
+<!-- Analytics -->
+<rect x="20" y="280" width="130" height="70" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.8"/>
+<text x="85" y="302" text-anchor="middle" font-size="11" font-weight="500" fill="#173404">Analytics Svc</text>
+<text x="85" y="317" text-anchor="middle" font-size="9" fill="#3B6D11">Progress tracking</text>
+<text x="85" y="330" text-anchor="middle" font-size="9" fill="#3B6D11">Report generation</text>
+
+<!-- Notification -->
+<rect x="170" y="280" width="130" height="70" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="235" y="302" text-anchor="middle" font-size="11" font-weight="500" fill="#2C2C2A">Notification Svc</text>
+<text x="235" y="317" text-anchor="middle" font-size="9" fill="#5F5E5A">Email, In-app</text>
+<text x="235" y="330" text-anchor="middle" font-size="9" fill="#5F5E5A">Push alerts</text>
+
+<!-- PostgreSQL -->
+<rect x="320" y="280" width="120" height="70" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/>
+<text x="380" y="302" text-anchor="middle" font-size="11" font-weight="500" fill="#042C53">PostgreSQL</text>
+<text x="380" y="317" text-anchor="middle" font-size="9" fill="#185FA5">Supabase / EF Core</text>
+<text x="380" y="330" text-anchor="middle" font-size="9" fill="#185FA5">All persistence</text>
+
+<!-- External AI -->
+<rect x="460" y="280" width="130" height="70" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="525" y="302" text-anchor="middle" font-size="11" font-weight="500" fill="#633806">LLM Provider</text>
+<text x="525" y="317" text-anchor="middle" font-size="9" fill="#854F0B">OpenAI API</text>
+<text x="525" y="330" text-anchor="middle" font-size="9" fill="#854F0B">or Ollama (local)</text>
+
+<!-- Connection lines -->
+<line x1="292" y1="100" x2="85" y2="148" stroke="#5F5E5A" stroke-width="0.6" stroke-dasharray="3 2" marker-end="url(#c1)"/>
+<line x1="292" y1="100" x2="235" y2="148" stroke="#5F5E5A" stroke-width="0.6" stroke-dasharray="3 2" marker-end="url(#c1)"/>
+<line x1="292" y1="100" x2="380" y2="148" stroke="#5F5E5A" stroke-width="0.6" stroke-dasharray="3 2" marker-end="url(#c1)"/>
+<line x1="292" y1="100" x2="520" y2="148" stroke="#5F5E5A" stroke-width="0.6" stroke-dasharray="3 2" marker-end="url(#c1)"/>
+<line x1="85" y1="220" x2="85" y2="278" stroke="#3B6D11" stroke-width="0.6" marker-end="url(#c1)"/>
+<line x1="235" y1="220" x2="235" y2="278" stroke="#5F5E5A" stroke-width="0.6" marker-end="url(#c1)"/>
+<line x1="380" y1="220" x2="380" y2="278" stroke="#185FA5" stroke-width="0.6" marker-end="url(#c1)"/>
+<line x1="520" y1="220" x2="525" y2="278" stroke="#854F0B" stroke-width="0.6" marker-end="url(#c1)"/>
+
+<!-- Shared DB connections -->
+<line x1="155" y1="315" x2="318" y2="315" stroke="#185FA5" stroke-width="0.5" stroke-dasharray="3 2"/>
+<line x1="235" y1="280" x2="320" y2="315" stroke="#185FA5" stroke-width="0.5" stroke-dasharray="3 2"/>
+
+<!-- cert service -->
+<rect x="20" y="380" width="570" height="40" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5" stroke-dasharray="4 2"/>
+<text x="305" y="396" text-anchor="middle" font-size="10" font-weight="500" fill="#534AB7">«cross-cutting» Certificate Service + Skill Gap Analyzer + Recommendation Engine</text>
+<text x="305" y="412" text-anchor="middle" font-size="9" fill="#7F77DD">Accessible from AI Service, Course Service, Analytics Service</text>
+</svg>
+</div>
+</div>
+
+<!-- 11. DEPLOYMENT -->
+<div class="panel" id="p-deploy">
+<div class="panel-title">Deployment Diagram</div>
+<div class="panel-sub">Physical deployment architecture across cloud providers with protocols and communication links.</div>
+<div class="diag-card">
+<svg class="diag" viewBox="0 0 640 440" role="img">
+<title>SKILLabUs Deployment Diagram</title>
+<defs><marker id="d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<!-- Client -->
+<rect x="20" y="20" width="120" height="80" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="80" y="42" text-anchor="middle" font-size="10" font-weight="500" fill="#085041">«device»</text>
+<text x="80" y="56" text-anchor="middle" font-size="11" font-weight="500" fill="#085041">Client Browser</text>
+<text x="80" y="70" text-anchor="middle" font-size="9" fill="#0F6E56">Chrome / Safari</text>
+<rect x="35" y="76" width="90" height="16" rx="4" fill="#0F6E56"/>
+<text x="80" y="88" text-anchor="middle" font-size="8" fill="#E1F5EE">React SPA Bundle</text>
+<line x1="140" y1="60" x2="190" y2="60" stroke="#0F6E56" stroke-width="0.8" marker-end="url(#d1)"/>
+<text x="165" y="52" text-anchor="middle" font-size="8" fill="#0F6E56">HTTPS</text>
+
+<!-- Vercel -->
+<rect x="192" y="10" width="140" height="100" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="262" y="32" text-anchor="middle" font-size="10" font-weight="500" fill="#534AB7">«node»</text>
+<text x="262" y="46" text-anchor="middle" font-size="11" font-weight="500" fill="#534AB7">Vercel Edge CDN</text>
+<rect x="205" y="58" width="115" height="18" rx="4" fill="#534AB7"/>
+<text x="262" y="71" text-anchor="middle" font-size="8" fill="#EEEDFE">React App (dist/)</text>
+<rect x="205" y="80" width="115" height="18" rx="4" fill="#7F77DD"/>
+<text x="262" y="93" text-anchor="middle" font-size="8" fill="#EEEDFE">Static Assets + SW</text>
+<line x1="332" y1="60" x2="390" y2="60" stroke="#534AB7" stroke-width="0.8" marker-end="url(#d1)"/>
+<text x="361" y="52" text-anchor="middle" font-size="8" fill="#534AB7">HTTPS/REST</text>
+
+<!-- Render / API -->
+<rect x="392" y="10" width="150" height="120" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+<text x="467" y="32" text-anchor="middle" font-size="10" font-weight="500" fill="#854F0B">«node»</text>
+<text x="467" y="46" text-anchor="middle" font-size="11" font-weight="500" fill="#854F0B">Render.com</text>
+<rect x="405" y="58" width="124" height="18" rx="4" fill="#854F0B"/>
+<text x="467" y="71" text-anchor="middle" font-size="8" fill="#FAEEDA">ASP.NET Core API</text>
+<rect x="405" y="80" width="124" height="18" rx="4" fill="#BA7517"/>
+<text x="467" y="93" text-anchor="middle" font-size="8" fill="#FAEEDA">Gus AI Service</text>
+<rect x="405" y="102" width="124" height="18" rx="4" fill="#EF9F27"/>
+<text x="467" y="115" text-anchor="middle" font-size="8" fill="#633806">Docker Container</text>
+
+<!-- Supabase -->
+<rect x="192" y="160" width="140" height="90" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+<text x="262" y="182" text-anchor="middle" font-size="10" font-weight="500" fill="#185FA5">«node»</text>
+<text x="262" y="196" text-anchor="middle" font-size="11" font-weight="500" fill="#185FA5">Supabase</text>
+<rect x="205" y="208" width="115" height="18" rx="4" fill="#185FA5"/>
+<text x="262" y="221" text-anchor="middle" font-size="8" fill="#E6F1FB">PostgreSQL 15</text>
+<rect x="205" y="230" width="115" height="16" rx="4" fill="#378ADD"/>
+<text x="262" y="243" text-anchor="middle" font-size="8" fill="#E6F1FB">Row Level Security</text>
+<line x1="467" y1="130" x2="467" y2="160" stroke="#185FA5" stroke-width="0.7"/>
+<line x1="467" y1="160" x2="335" y2="205" stroke="#185FA5" stroke-width="0.7" marker-end="url(#d1)"/>
+<text x="420" y="175" font-size="8" fill="#185FA5">SSL/TLS port 5432</text>
+
+<!-- OpenAI -->
+<rect x="392" y="160" width="150" height="90" rx="10" fill="#FBEAF0" stroke="#993556" stroke-width="1"/>
+<text x="467" y="182" text-anchor="middle" font-size="10" font-weight="500" fill="#993556">«external»</text>
+<text x="467" y="196" text-anchor="middle" font-size="11" font-weight="500" fill="#993556">OpenAI / Ollama</text>
+<rect x="405" y="208" width="124" height="18" rx="4" fill="#993556"/>
+<text x="467" y="221" text-anchor="middle" font-size="8" fill="#FBEAF0">LLM API Endpoint</text>
+<rect x="405" y="230" width="124" height="16" rx="4" fill="#D4537E"/>
+<text x="467" y="243" text-anchor="middle" font-size="8" fill="#FBEAF0">GPT-4 / local model</text>
+<line x1="467" y1="130" x2="467" y2="158" stroke="#993556" stroke-width="0.7" marker-end="url(#d1)"/>
+<text x="490" y="148" font-size="8" fill="#993556">HTTPS API key</text>
+
+<!-- Email -->
+<rect x="20" y="160" width="130" height="70" rx="10" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+<text x="85" y="182" text-anchor="middle" font-size="10" font-weight="500" fill="#5F5E5A">«external»</text>
+<text x="85" y="196" text-anchor="middle" font-size="11" font-weight="500" fill="#5F5E5A">SendGrid</text>
+<rect x="35" y="208" width="100" height="16" rx="4" fill="#5F5E5A"/>
+<text x="85" y="220" text-anchor="middle" font-size="8" fill="#F1EFE8">SMTP / API</text>
+<line x1="392" y1="195" x2="152" y2="195" stroke="#5F5E5A" stroke-width="0.7" stroke-dasharray="4 2" marker-end="url(#d1)"/>
+<text x="272" y="188" text-anchor="middle" font-size="8" fill="#5F5E5A">HTTPS webhook</text>
+
+<!-- CI/CD -->
+<rect x="20" y="280" width="590" height="60" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5" stroke-dasharray="4 2"/>
+<text x="315" y="302" text-anchor="middle" font-size="10" font-weight="500" fill="#534AB7">«CI/CD Pipeline» GitHub Actions</text>
+<text x="315" y="318" text-anchor="middle" font-size="9" fill="#7F77DD">Push → Build → Test → Deploy → Vercel (frontend) / Render (API)</text>
+<text x="315" y="334" text-anchor="middle" font-size="9" fill="#7F77DD">dotnet test | npm run test | Docker build | EF migrations</text>
+
+<!-- Monitoring -->
+<rect x="20" y="365" width="590" height="50" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="4 2"/>
+<text x="315" y="387" text-anchor="middle" font-size="10" font-weight="500" fill="#0F6E56">«monitoring» Sentry (errors) + Supabase Dashboard (DB) + OpenAI Usage Dashboard</text>
+<text x="315" y="403" text-anchor="middle" font-size="9" fill="#085041">Real-time error tracking, query analytics, AI token budget monitoring</text>
+</svg>
+</div>
+</div>
+
+<!-- 12. AI ARCHITECTURE -->
+<div class="panel" id="p-ai">
+<div class="panel-title">Gus AI Architecture Diagram</div>
+<div class="panel-sub">Dedicated AI subsystem architecture showing Gus components, data flow, and LLM provider integration.</div>
+<div class="diag-card">
+<svg class="diag" viewBox="0 0 640 520" role="img">
+<title>Gus AI Architecture Diagram</title>
+<defs><marker id="ai1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<!-- Outer: Gus AI Service boundary -->
+<rect x="100" y="10" width="440" height="430" rx="14" fill="none" stroke="#993556" stroke-width="1" stroke-dasharray="6 3"/>
+<text x="320" y="32" text-anchor="middle" font-size="12" font-weight="500" fill="#993556">«subsystem» Gus AI Service</text>
+
+<!-- Core orchestrator -->
+<rect x="220" y="50" width="200" height="44" rx="8" fill="#FBEAF0" stroke="#993556" stroke-width="1"/>
+<text x="320" y="70" text-anchor="middle" font-size="12" font-weight="500" fill="#4B1528">GusAI Orchestrator</text>
+<text x="320" y="85" text-anchor="middle" font-size="9" fill="#993556">Route + Coordinate all AI requests</text>
+
+<!-- Context Builder -->
+<rect x="120" y="140" width="140" height="44" rx="8" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.8"/>
+<text x="190" y="160" text-anchor="middle" font-size="11" font-weight="500" fill="#4B1528">Context Builder</text>
+<text x="190" y="175" text-anchor="middle" font-size="9" fill="#D4537E">Builds rich ctx from DB</text>
+
+<!-- Prompt Manager -->
+<rect x="380" y="140" width="140" height="44" rx="8" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.8"/>
+<text x="450" y="160" text-anchor="middle" font-size="11" font-weight="500" fill="#4B1528">Prompt Manager</text>
+<text x="450" y="175" text-anchor="middle" font-size="9" fill="#D4537E">Templates + injection</text>
+
+<!-- Conversation Manager -->
+<rect x="240" y="140" width="140" height="44" rx="8" fill="#FBEAF0" stroke="#D4537E" stroke-width="0.8"/>
+<text x="310" y="160" text-anchor="middle" font-size="11" font-weight="500" fill="#4B1528">Conversation Mgr</text>
+<text x="310" y="175" text-anchor="middle" font-size="9" fill="#D4537E">History + token mgmt</text>
+
+<!-- Specialist components -->
+<rect x="110" y="250" width="100" height="40" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/>
+<text x="160" y="268" text-anchor="middle" font-size="10" font-weight="500" fill="#3C3489">AI Tutor</text>
+<text x="160" y="282" text-anchor="middle" font-size="8" fill="#534AB7">Q&amp;A, explain</text>
+
+<rect x="226" y="250" width="100" height="40" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/>
+<text x="276" y="268" text-anchor="middle" font-size="10" font-weight="500" fill="#3C3489">Quiz Generator</text>
+<text x="276" y="282" text-anchor="middle" font-size="8" fill="#534AB7">MCQ, T/F, short</text>
+
+<rect x="342" y="250" width="110" height="40" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/>
+<text x="397" y="268" text-anchor="middle" font-size="10" font-weight="500" fill="#3C3489">Flashcard Gen</text>
+<text x="397" y="282" text-anchor="middle" font-size="8" fill="#534AB7">Front/back pairs</text>
+
+<rect x="468" y="250" width="60" height="40" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.7"/>
+<text x="498" y="268" text-anchor="middle" font-size="10" font-weight="500" fill="#3C3489">Planner</text>
+<text x="498" y="282" text-anchor="middle" font-size="8" fill="#534AB7">Study plan</text>
+
+<rect x="110" y="312" width="140" height="40" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/>
+<text x="180" y="330" text-anchor="middle" font-size="10" font-weight="500" fill="#042C53">Skill Gap Analyzer</text>
+<text x="180" y="344" text-anchor="middle" font-size="8" fill="#185FA5">Profile diff, recommend</text>
+
+<rect x="266" y="312" width="150" height="40" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.7"/>
+<text x="341" y="330" text-anchor="middle" font-size="10" font-weight="500" fill="#042C53">Recommendation Engine</text>
+<text x="341" y="344" text-anchor="middle" font-size="8" fill="#185FA5">Personalized course/content</text>
+
+<!-- LLM Client -->
+<rect x="200" y="385" width="240" height="44" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+<text x="320" y="405" text-anchor="middle" font-size="12" font-weight="500" fill="#633806">LLM Client Abstraction</text>
+<text x="320" y="420" text-anchor="middle" font-size="9" fill="#854F0B">ILLMClient → OpenAIClient | OllamaClient</text>
+
+<!-- External LLM -->
+<rect x="200" y="460" width="240" height="44" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.8"/>
+<text x="320" y="480" text-anchor="middle" font-size="11" font-weight="500" fill="#412402">«external» LLM Provider</text>
+<text x="320" y="496" text-anchor="middle" font-size="9" fill="#854F0B">OpenAI GPT-4 / Ollama llama3</text>
+
+<!-- Flow lines -->
+<line x1="320" y1="94" x2="190" y2="138" stroke="#993556" stroke-width="0.7" marker-end="url(#ai1)"/>
+<line x1="320" y1="94" x2="310" y2="138" stroke="#993556" stroke-width="0.7" marker-end="url(#ai1)"/>
+<line x1="320" y1="94" x2="450" y2="138" stroke="#993556" stroke-width="0.7" marker-end="url(#ai1)"/>
+<line x1="310" y1="184" x2="160" y2="248" stroke="#D4537E" stroke-width="0.6" marker-end="url(#ai1)"/>
+<line x1="310" y1="184" x2="276" y2="248" stroke="#D4537E" stroke-width="0.6" marker-end="url(#ai1)"/>
+<line x1="310" y1="184" x2="397" y2="248" stroke="#D4537E" stroke-width="0.6" marker-end="url(#ai1)"/>
+<line x1="310" y1="184" x2="498" y2="248" stroke="#D4537E" stroke-width="0.6" marker-end="url(#ai1)"/>
+<line x1="160" y1="290" x2="180" y2="310" stroke="#185FA5" stroke-width="0.6" marker-end="url(#ai1)"/>
+<line x1="341" y1="290" x2="341" y2="310" stroke="#185FA5" stroke-width="0.6" marker-end="url(#ai1)"/>
+<line x1="320" y1="345" x2="320" y2="383" stroke="#854F0B" stroke-width="0.8" marker-end="url(#ai1)"/>
+<line x1="320" y1="429" x2="320" y2="458" stroke="#854F0B" stroke-width="0.8" marker-end="url(#ai1)"/>
+<text x="336" y="447" font-size="8" fill="#854F0B">HTTP + API key</text>
+
+<!-- External inputs to Gus -->
+<line x1="50" y1="72" x2="218" y2="72" stroke="#0F6E56" stroke-width="0.7" marker-end="url(#ai1)"/>
+<text x="25" y="70" font-size="9" fill="#0F6E56">API req</text>
+<rect x="10" y="60" width="36" height="24" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="28" y="76" text-anchor="middle" font-size="8" fill="#085041">Caller</text>
+<line x1="422" y1="72" x2="590" y2="72" stroke="#0F6E56" stroke-width="0.7" marker-end="url(#ai1)"/>
+<text x="560" y="70" font-size="9" fill="#0F6E56">response</text>
+<rect x="594" y="60" width="36" height="24" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="612" y="76" text-anchor="middle" font-size="8" fill="#085041">Caller</text>
+</svg>
+</div>
+<div class="note-box">GusAI Orchestrator is the single entry point for all AI operations. It delegates to specialist components (Tutor, Quiz Generator, Study Planner, etc.) via the Prompt Manager, which loads context-specific prompt templates. All LLM calls are abstracted behind ILLMClient to support hot-swapping between OpenAI and Ollama. Conversation history managed by Conversation Manager with token budget enforcement.</div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+function show(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('p-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+function showSeq(id) {
+  document.querySelectorAll('.seq-pane').forEach(p => p.style.display = 'none');
+  const el = document.getElementById('seq-' + id);
+  if (el) el.style.display = 'block';
+}
+</script>

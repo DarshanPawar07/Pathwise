@@ -1,0 +1,54 @@
+services:
+  api:
+    build:
+      context: ../Backend
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=pathwise_dev;Username=pathwise;Password=${PATHWISE_DB_PASSWORD:?Set PATHWISE_DB_PASSWORD}"
+      Jwt__Secret: "${PATHWISE_JWT_SECRET:?Set PATHWISE_JWT_SECRET}"
+      Database__ApplyMigrationsOnStartup: "true"
+      Razorpay__KeyId: "${Razorpay__KeyId:-}"
+      Razorpay__KeySecret: "${Razorpay__KeySecret:-}"
+      Razorpay__WebhookSecret: "${Razorpay__WebhookSecret:-}"
+      PathwisePlus__AmountPaise: "${PathwisePlus__AmountPaise:-0}"
+      PathwisePlus__AccessDays: "${PathwisePlus__AccessDays:-30}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      PathwiseAI__Model: "${PathwiseAI__Model:-}"
+      Razorpay__PlusPlanId: "${Razorpay__PlusPlanId:-}"
+      Razorpay__PlusCycles: "${Razorpay__PlusCycles:-12}"
+      PracticeJudge__Url: "${PracticeJudge__Url:-}"
+      PracticeJudge__Token: "${PracticeJudge__Token:-}"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - thumbnails:/app/wwwroot/uploads
+      - lesson_materials:/app/private-uploads
+
+  frontend:
+    build:
+      context: ../frontend
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - api
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: pathwise_dev
+      POSTGRES_USER: pathwise
+      POSTGRES_PASSWORD: "${PATHWISE_DB_PASSWORD:?Set PATHWISE_DB_PASSWORD}"
+    volumes:
+      - pathwise_dev_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pathwise -d pathwise_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pathwise_dev_db:
+  thumbnails:
+  lesson_materials:
+
